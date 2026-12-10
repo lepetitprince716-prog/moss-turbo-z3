@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="https://huggingface.co/kefallrain/moss-turbo-z3">HuggingFace 权重</a> ·
+  <a href="https://modelscope.cn/models/mypr1nce/moss-turbo-z3">ModelScope 魔搭国内镜像</a> ·
   <a href="https://civitai.com/models/3079834">Civitai 主底模</a> ·
   <a href="https://civitai.com/models/3079814">Civitai 加速 LoRA</a> ·
   <a href="https://lepetitprince716-prog.github.io/moss-turbo-z3/">交互式展示页</a> ·
@@ -35,7 +36,7 @@
 ## 真人 3 步超傻瓜一键上手教程（零门槛 · 原生 ComfyUI 直跑）
 
 ### 第 1 步：只下 1 个主权重文件
-前往 **[huggingface.co/kefallrain/moss-turbo-z3](https://huggingface.co/kefallrain/moss-turbo-z3)** 按显卡显存任选其一：
+前往 **[huggingface.co/kefallrain/moss-turbo-z3](https://huggingface.co/kefallrain/moss-turbo-z3)**（或国内高速直连镜像 **[modelscope.cn/models/mypr1nce/moss-turbo-z3](https://modelscope.cn/models/mypr1nce/moss-turbo-z3)**）按显卡显存任选其一：
 
 | 你的显卡显存 | 下载哪一个文件（选 1 个就够） | 体积 | 放到哪个目录 |
 |---|---|---:|---|

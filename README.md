@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="https://huggingface.co/kefallrain/moss-turbo-z3">HuggingFace Weights (Apache-2.0)</a> ·
+  <a href="https://modelscope.cn/models/mypr1nce/moss-turbo-z3">ModelScope Mirror (China)</a> ·
   <a href="https://civitai.com/models/3079834">Civitai Checkpoint</a> ·
   <a href="https://civitai.com/models/3079814">Civitai LoRA</a> ·
   <a href="https://lepetitprince716-prog.github.io/moss-turbo-z3/">Interactive Showcase</a> ·
@@ -35,7 +36,7 @@
 ## 3-Step Quickstart (ComfyUI, Zero Custom Nodes Required)
 
 ### Step 1: Download ONE Weight File
-Grab the variant matching your GPU from **[huggingface.co/kefallrain/moss-turbo-z3](https://huggingface.co/kefallrain/moss-turbo-z3)**:
+Grab the variant matching your GPU from **[huggingface.co/kefallrain/moss-turbo-z3](https://huggingface.co/kefallrain/moss-turbo-z3)** (or the China mirror at **[modelscope.cn/models/mypr1nce/moss-turbo-z3](https://modelscope.cn/models/mypr1nce/moss-turbo-z3)**):
 
 | GPU VRAM | File to Download | Size | Target Folder |
 |---|---|---:|---|
