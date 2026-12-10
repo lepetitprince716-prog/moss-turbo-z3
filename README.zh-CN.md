@@ -9,11 +9,17 @@
 </p>
 
 <p align="center">
-  <a href="https://huggingface.co/kefallrain/moss-turbo-z3">HuggingFace 权重下载</a> ·
+  <a href="https://doi.org/10.5281/zenodo.25059596"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25059596.svg" alt="DOI"></a>
+</p>
+
+<p align="center">
+  <a href="https://huggingface.co/kefallrain/moss-turbo-z3">HuggingFace 权重</a> ·
+  <a href="https://civitai.com/models/3079834">Civitai 主底模</a> ·
+  <a href="https://civitai.com/models/3079814">Civitai 加速 LoRA</a> ·
   <a href="https://lepetitprince716-prog.github.io/moss-turbo-z3/">交互式展示页</a> ·
+  <a href="https://zenodo.org/records/25059596">Zenodo 论文 (DOI)</a> ·
   <a href="README.md">English README</a> ·
-  <a href="AGENTS_QUICKSTART.md">Agent 极速接入</a> ·
-  <a href="docs/TECH_REPORT_ZH.md">完整技术报告</a>
+  <a href="AGENTS_QUICKSTART.md">Agent 接入</a>
 </p>
 
 ---

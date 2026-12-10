@@ -9,11 +9,17 @@
 </p>
 
 <p align="center">
+  <a href="https://doi.org/10.5281/zenodo.25059596"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25059596.svg" alt="DOI"></a>
+</p>
+
+<p align="center">
   <a href="https://huggingface.co/kefallrain/moss-turbo-z3">HuggingFace Weights (Apache-2.0)</a> ·
+  <a href="https://civitai.com/models/3079834">Civitai Checkpoint</a> ·
+  <a href="https://civitai.com/models/3079814">Civitai LoRA</a> ·
   <a href="https://lepetitprince716-prog.github.io/moss-turbo-z3/">Interactive Showcase</a> ·
+  <a href="https://zenodo.org/records/25059596">Tech Report (DOI)</a> ·
   <a href="README.zh-CN.md">中文文档</a> ·
-  <a href="AGENTS_QUICKSTART.md">Agent Quickstart</a> ·
-  <a href="docs/TECH_REPORT_EN.md">Technical Report</a>
+  <a href="AGENTS_QUICKSTART.md">Agent Quickstart</a>
 </p>
 
 ---
