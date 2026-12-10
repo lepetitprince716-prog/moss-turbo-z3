@@ -1,0 +1,2118 @@
+{
+  "suite": "Suite B — RTX 4060 Ti 16GB (Vanilla ComfyUI, Zero Custom Nodes) Matrix",
+  "timestamp_utc": "2026-12-10T09:54:16Z",
+  "hardware": {
+    "gpu_name": "NVIDIA GeForce RTX 4060 Ti 16GB",
+    "comfyui_version": "0.42.1",
+    "pytorch_version": "2.10.0+cu130",
+    "ram_total_bytes": 34163933184,
+    "vram_total_bytes": 17175150592
+  },
+  "protocol": {
+    "warmup_runs": 1,
+    "cold_prompt_runs": 3,
+    "cached_te_runs": 3,
+    "resolution": "1024x1024",
+    "text_encoder": "qwen3.5_9b_bf16.safetensors (vanilla CLIPLoader type=moss_image)",
+    "vae": "flux2-vae_small.safetensors",
+    "custom_nodes_used": []
+  },
+  "spark_gb10_note": "Skipped NVIDIA GB10 BF16 benchmark because NVIDIA GB10 was actively running a training job (96% GPU utilization, python process 13417 MiB) at inspection time; per fleet non-preemption policy.",
+  "configs": {
+    "base50_int8": {
+      "name": "rtx4060ti/base50_int8",
+      "ok": true,
+      "warmup": {
+        "e2e_s": 65.4973,
+        "stages_s": {
+          "loader": 0.801,
+          "te": 14.6783,
+          "dit": 49.1478,
+          "vae": 0.4847,
+          "other": 0.3837
+        },
+        "per_node_s": {
+          "5:VAELoader": 0.0957,
+          "8:EmptyFlux2LatentImage": 0.0001,
+          "1:UNETLoader": 0.0748,
+          "2:ModelSamplingAuraFlow": 0.0092,
+          "3:SkipLayerGuidanceDiTSimple": 0.0,
+          "11:BasicScheduler": 0.0006,
+          "12:KSamplerSelect": 0.0008,
+          "4:CLIPLoader": 0.6306,
+          "7:CLIPTextEncode": 13.7376,
+          "6:CLIPTextEncode": 0.9407,
+          "9:CFGGuider": 0.0001,
+          "10:RandomNoise": 0.0059,
+          "13:SamplerCustomAdvanced": 49.1478,
+          "14:VAEDecode": 0.4847,
+          "15:SaveImage": 0.367
+        }
+      },
+      "cold_prompt": {
+        "ok": true,
+        "n_runs": 3,
+        "e2e_s": {
+          "median": 48.1294,
+          "iqr": 0.0596,
+          "mean": 48.1055,
+          "min": 48.034,
+          "max": 48.1531
+        },
+        "te_s": {
+          "median": 1.6329,
+          "iqr": 0.0312,
+          "mean": 1.6286,
+          "min": 1.5952,
+          "max": 1.6577
+        },
+        "dit_s": {
+          "median": 45.7254,
+          "iqr": 0.0601,
+          "mean": 45.7054,
+          "min": 45.6353,
+          "max": 45.7555
+        },
+        "vae_s": {
+          "median": 0.4203,
+          "iqr": 0.0066,
+          "mean": 0.4224,
+          "min": 0.4169,
+          "max": 0.4301
+        },
+        "loader_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "other_s": {
+          "median": 0.3408,
+          "iqr": 0.0106,
+          "mean": 0.3465,
+          "min": 0.3387,
+          "max": 0.3599
+        },
+        "raw_runs": [
+          {
+            "e2e_s": 48.034,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 1.6329,
+              "dit": 45.6353,
+              "vae": 0.4203,
+              "other": 0.3408
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "7",
+              "8",
+              "11",
+              "12"
+            ]
+          },
+          {
+            "e2e_s": 48.1531,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 1.6577,
+              "dit": 45.7254,
+              "vae": 0.4301,
+              "other": 0.3387
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "7",
+              "8",
+              "11",
+              "12"
+            ]
+          },
+          {
+            "e2e_s": 48.1294,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 1.5952,
+              "dit": 45.7555,
+              "vae": 0.4169,
+              "other": 0.3599
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "7",
+              "8",
+              "11",
+              "12"
+            ]
+          }
+        ]
+      },
+      "cached_te": {
+        "ok": true,
+        "n_runs": 3,
+        "e2e_s": {
+          "median": 45.9951,
+          "iqr": 0.0555,
+          "mean": 45.9869,
+          "min": 45.9272,
+          "max": 46.0383
+        },
+        "te_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dit_s": {
+          "median": 45.2728,
+          "iqr": 0.0438,
+          "mean": 45.2692,
+          "min": 45.2236,
+          "max": 45.3112
+        },
+        "vae_s": {
+          "median": 0.3711,
+          "iqr": 0.0017,
+          "mean": 0.3705,
+          "min": 0.3685,
+          "max": 0.3719
+        },
+        "loader_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "other_s": {
+          "median": 0.3497,
+          "iqr": 0.0131,
+          "mean": 0.3445,
+          "min": 0.3288,
+          "max": 0.3549
+        },
+        "raw_runs": [
+          {
+            "e2e_s": 45.9272,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 45.2236,
+              "vae": 0.3719,
+              "other": 0.3288
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "11",
+              "12"
+            ]
+          },
+          {
+            "e2e_s": 45.9951,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 45.2728,
+              "vae": 0.3711,
+              "other": 0.3497
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "11",
+              "12"
+            ]
+          },
+          {
+            "e2e_s": 46.0383,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 45.3112,
+              "vae": 0.3685,
+              "other": 0.3549
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "11",
+              "12"
+            ]
+          }
+        ]
+      },
+      "vram_mib": {
+        "samples": 1707,
+        "baseline_mib": 8301,
+        "peak_mib": 15335,
+        "delta_mib": 7034
+      },
+      "nfe": 100,
+      "resolution": "1024x1024",
+      "spec": {
+        "unet_name": "moss_image_base_int8_convrot.safetensors",
+        "steps": 50,
+        "cfg": 3.0,
+        "use_slg22": true
+      }
+    },
+    "turbo_v1_tierB_int8_8st": {
+      "name": "rtx4060ti/turbo_v1_tierB_int8_8st",
+      "ok": true,
+      "warmup": {
+        "e2e_s": 12.8182,
+        "stages_s": {
+          "loader": 0.6543,
+          "te": 3.0772,
+          "dit": 8.2762,
+          "vae": 0.5225,
+          "other": 0.2854
+        },
+        "per_node_s": {
+          "4:VAELoader": 0.0779,
+          "6:EmptyFlux2LatentImage": 0.0035,
+          "1:UNETLoader": 0.0864,
+          "2:ModelSamplingAuraFlow": 0.0022,
+          "9:BasicScheduler": 0.0024,
+          "10:KSamplerSelect": 0.0019,
+          "3:CLIPLoader": 0.49,
+          "5:CLIPTextEncode": 3.0772,
+          "7:BasicGuider": 0.0001,
+          "8:RandomNoise": 0.0001,
+          "11:SamplerCustomAdvanced": 8.2762,
+          "12:VAEDecode": 0.5225,
+          "13:SaveImage": 0.2752
+        }
+      },
+      "cold_prompt": {
+        "ok": true,
+        "n_runs": 3,
+        "e2e_s": {
+          "median": 6.5799,
+          "iqr": 0.1448,
+          "mean": 6.6664,
+          "min": 6.5648,
+          "max": 6.8545
+        },
+        "te_s": {
+          "median": 1.6484,
+          "iqr": 0.0509,
+          "mean": 1.6413,
+          "min": 1.5869,
+          "max": 1.6886
+        },
+        "dit_s": {
+          "median": 4.4183,
+          "iqr": 0.033,
+          "mean": 4.4094,
+          "min": 4.372,
+          "max": 4.438
+        },
+        "vae_s": {
+          "median": 0.4274,
+          "iqr": 0.0299,
+          "mean": 0.4248,
+          "min": 0.3936,
+          "max": 0.4534
+        },
+        "loader_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "other_s": {
+          "median": 0.129,
+          "iqr": 0.1164,
+          "mean": 0.1882,
+          "min": 0.1014,
+          "max": 0.3342
+        },
+        "raw_runs": [
+          {
+            "e2e_s": 6.5799,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 1.6484,
+              "dit": 4.372,
+              "vae": 0.4534,
+              "other": 0.1014
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "6",
+              "9",
+              "10"
+            ]
+          },
+          {
+            "e2e_s": 6.8545,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 1.6886,
+              "dit": 4.438,
+              "vae": 0.3936,
+              "other": 0.3342
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "6",
+              "9",
+              "10"
+            ]
+          },
+          {
+            "e2e_s": 6.5648,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 1.5869,
+              "dit": 4.4183,
+              "vae": 0.4274,
+              "other": 0.129
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "6",
+              "9",
+              "10"
+            ]
+          }
+        ]
+      },
+      "cached_te": {
+        "ok": true,
+        "n_runs": 3,
+        "e2e_s": {
+          "median": 4.3204,
+          "iqr": 0.1162,
+          "mean": 4.3814,
+          "min": 4.2957,
+          "max": 4.528
+        },
+        "te_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dit_s": {
+          "median": 3.81,
+          "iqr": 0.0075,
+          "mean": 3.8148,
+          "min": 3.8097,
+          "max": 3.8247
+        },
+        "vae_s": {
+          "median": 0.3727,
+          "iqr": 0.0015,
+          "mean": 0.3721,
+          "min": 0.3704,
+          "max": 0.3733
+        },
+        "loader_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "other_s": {
+          "median": 0.1242,
+          "iqr": 0.115,
+          "mean": 0.1932,
+          "min": 0.1126,
+          "max": 0.3427
+        },
+        "raw_runs": [
+          {
+            "e2e_s": 4.528,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 3.81,
+              "vae": 0.3727,
+              "other": 0.3427
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "9",
+              "10"
+            ]
+          },
+          {
+            "e2e_s": 4.3204,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 3.8247,
+              "vae": 0.3704,
+              "other": 0.1242
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "9",
+              "10"
+            ]
+          },
+          {
+            "e2e_s": 4.2957,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 3.8097,
+              "vae": 0.3733,
+              "other": 0.1126
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "9",
+              "10"
+            ]
+          }
+        ]
+      },
+      "vram_mib": {
+        "samples": 228,
+        "baseline_mib": 231,
+        "peak_mib": 15399,
+        "delta_mib": 15168
+      },
+      "nfe": 8,
+      "resolution": "1024x1024",
+      "spec": {
+        "unet_name": "moss_base_turbo_v1_int8_convrot.safetensors",
+        "steps": 8,
+        "cfg": 1.0,
+        "use_slg22": false
+      }
+    },
+    "turbo_v1_tierB_int8_10st": {
+      "name": "rtx4060ti/turbo_v1_tierB_int8_10st",
+      "ok": true,
+      "warmup": {
+        "e2e_s": 11.2009,
+        "stages_s": {
+          "loader": 0.6726,
+          "te": 3.0173,
+          "dit": 6.6784,
+          "vae": 0.4799,
+          "other": 0.3501
+        },
+        "per_node_s": {
+          "4:VAELoader": 0.1343,
+          "6:EmptyFlux2LatentImage": 0.0,
+          "1:UNETLoader": 0.0002,
+          "2:ModelSamplingAuraFlow": 0.0029,
+          "9:BasicScheduler": 0.0086,
+          "10:KSamplerSelect": 0.0,
+          "3:CLIPLoader": 0.5381,
+          "5:CLIPTextEncode": 3.0173,
+          "7:BasicGuider": 0.0001,
+          "8:RandomNoise": 0.0035,
+          "11:SamplerCustomAdvanced": 6.6784,
+          "12:VAEDecode": 0.4799,
+          "13:SaveImage": 0.335
+        }
+      },
+      "cold_prompt": {
+        "ok": true,
+        "n_runs": 3,
+        "e2e_s": {
+          "median": 7.5442,
+          "iqr": 0.1576,
+          "mean": 7.6081,
+          "min": 7.4824,
+          "max": 7.7977
+        },
+        "te_s": {
+          "median": 1.6351,
+          "iqr": 0.0361,
+          "mean": 1.6295,
+          "min": 1.5906,
+          "max": 1.6627
+        },
+        "dit_s": {
+          "median": 5.3186,
+          "iqr": 0.019,
+          "mean": 5.3299,
+          "min": 5.3165,
+          "max": 5.3545
+        },
+        "vae_s": {
+          "median": 0.4346,
+          "iqr": 0.0262,
+          "mean": 0.429,
+          "min": 0.4,
+          "max": 0.4525
+        },
+        "loader_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "other_s": {
+          "median": 0.1312,
+          "iqr": 0.1333,
+          "mean": 0.2163,
+          "min": 0.1255,
+          "max": 0.3922
+        },
+        "raw_runs": [
+          {
+            "e2e_s": 7.5442,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 1.6627,
+              "dit": 5.3186,
+              "vae": 0.4346,
+              "other": 0.1255
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "6",
+              "9",
+              "10"
+            ]
+          },
+          {
+            "e2e_s": 7.7977,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 1.6351,
+              "dit": 5.3165,
+              "vae": 0.4525,
+              "other": 0.3922
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "6",
+              "9",
+              "10"
+            ]
+          },
+          {
+            "e2e_s": 7.4824,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 1.5906,
+              "dit": 5.3545,
+              "vae": 0.4,
+              "other": 0.1312
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "6",
+              "9",
+              "10"
+            ]
+          }
+        ]
+      },
+      "cached_te": {
+        "ok": true,
+        "n_runs": 3,
+        "e2e_s": {
+          "median": 5.4669,
+          "iqr": 0.1156,
+          "mean": 5.3999,
+          "min": 5.2507,
+          "max": 5.482
+        },
+        "te_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dit_s": {
+          "median": 4.7536,
+          "iqr": 0.0254,
+          "mean": 4.769,
+          "min": 4.7514,
+          "max": 4.8021
+        },
+        "vae_s": {
+          "median": 0.3697,
+          "iqr": 0.0499,
+          "mean": 0.3721,
+          "min": 0.3234,
+          "max": 0.4232
+        },
+        "loader_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "other_s": {
+          "median": 0.288,
+          "iqr": 0.1149,
+          "mean": 0.2558,
+          "min": 0.1248,
+          "max": 0.3546
+        },
+        "raw_runs": [
+          {
+            "e2e_s": 5.4669,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 4.7536,
+              "vae": 0.4232,
+              "other": 0.288
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "9",
+              "10"
+            ]
+          },
+          {
+            "e2e_s": 5.2507,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 4.7514,
+              "vae": 0.3697,
+              "other": 0.1248
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "9",
+              "10"
+            ]
+          },
+          {
+            "e2e_s": 5.482,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 4.8021,
+              "vae": 0.3234,
+              "other": 0.3546
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "9",
+              "10"
+            ]
+          }
+        ]
+      },
+      "vram_mib": {
+        "samples": 247,
+        "baseline_mib": 231,
+        "peak_mib": 15399,
+        "delta_mib": 15168
+      },
+      "nfe": 10,
+      "resolution": "1024x1024",
+      "spec": {
+        "unet_name": "moss_base_turbo_v1_int8_convrot.safetensors",
+        "steps": 10,
+        "cfg": 1.0,
+        "use_slg22": false
+      }
+    },
+    "turbo_v1_tierB_bf16_8st": {
+      "name": "rtx4060ti/turbo_v1_tierB_bf16_8st",
+      "ok": true,
+      "warmup": {
+        "e2e_s": 22.1793,
+        "stages_s": {
+          "loader": 0.6544,
+          "te": 2.8231,
+          "dit": 17.8762,
+          "vae": 0.478,
+          "other": 0.343
+        },
+        "per_node_s": {
+          "4:VAELoader": 0.0853,
+          "6:EmptyFlux2LatentImage": 0.0024,
+          "1:UNETLoader": 0.0415,
+          "2:ModelSamplingAuraFlow": 0.0033,
+          "9:BasicScheduler": 0.0,
+          "10:KSamplerSelect": 0.0,
+          "3:CLIPLoader": 0.5276,
+          "5:CLIPTextEncode": 2.8231,
+          "7:BasicGuider": 0.0009,
+          "8:RandomNoise": 0.0001,
+          "11:SamplerCustomAdvanced": 17.8762,
+          "12:VAEDecode": 0.478,
+          "13:SaveImage": 0.3363
+        }
+      },
+      "cold_prompt": {
+        "ok": true,
+        "n_runs": 3,
+        "e2e_s": {
+          "median": 14.2395,
+          "iqr": 0.0848,
+          "mean": 14.2534,
+          "min": 14.1755,
+          "max": 14.3451
+        },
+        "te_s": {
+          "median": 2.471,
+          "iqr": 0.0608,
+          "mean": 2.4432,
+          "min": 2.3686,
+          "max": 2.4901
+        },
+        "dit_s": {
+          "median": 11.0116,
+          "iqr": 0.0368,
+          "mean": 11.0358,
+          "min": 11.0111,
+          "max": 11.0847
+        },
+        "vae_s": {
+          "median": 0.4198,
+          "iqr": 0.0332,
+          "mean": 0.4346,
+          "min": 0.4088,
+          "max": 0.4751
+        },
+        "loader_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "other_s": {
+          "median": 0.3456,
+          "iqr": 0.0159,
+          "mean": 0.3369,
+          "min": 0.3166,
+          "max": 0.3485
+        },
+        "raw_runs": [
+          {
+            "e2e_s": 14.3451,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 2.4901,
+              "dit": 11.0847,
+              "vae": 0.4198,
+              "other": 0.3485
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "6",
+              "9",
+              "10"
+            ]
+          },
+          {
+            "e2e_s": 14.2395,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 2.471,
+              "dit": 11.0116,
+              "vae": 0.4088,
+              "other": 0.3456
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "6",
+              "9",
+              "10"
+            ]
+          },
+          {
+            "e2e_s": 14.1755,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 2.3686,
+              "dit": 11.0111,
+              "vae": 0.4751,
+              "other": 0.3166
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "6",
+              "9",
+              "10"
+            ]
+          }
+        ]
+      },
+      "cached_te": {
+        "ok": true,
+        "n_runs": 3,
+        "e2e_s": {
+          "median": 10.6325,
+          "iqr": 0.0026,
+          "mean": 10.6321,
+          "min": 10.6293,
+          "max": 10.6346
+        },
+        "te_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dit_s": {
+          "median": 9.9129,
+          "iqr": 0.0062,
+          "mean": 9.9134,
+          "min": 9.9075,
+          "max": 9.9198
+        },
+        "vae_s": {
+          "median": 0.3739,
+          "iqr": 0.002,
+          "mean": 0.375,
+          "min": 0.3735,
+          "max": 0.3776
+        },
+        "loader_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "other_s": {
+          "median": 0.343,
+          "iqr": 0.0096,
+          "mean": 0.3402,
+          "min": 0.3292,
+          "max": 0.3485
+        },
+        "raw_runs": [
+          {
+            "e2e_s": 10.6325,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 9.9075,
+              "vae": 0.3735,
+              "other": 0.3485
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "9",
+              "10"
+            ]
+          },
+          {
+            "e2e_s": 10.6346,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 9.9129,
+              "vae": 0.3776,
+              "other": 0.343
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "9",
+              "10"
+            ]
+          },
+          {
+            "e2e_s": 10.6293,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 9.9198,
+              "vae": 0.3739,
+              "other": 0.3292
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "9",
+              "10"
+            ]
+          }
+        ]
+      },
+      "vram_mib": {
+        "samples": 474,
+        "baseline_mib": 231,
+        "peak_mib": 15399,
+        "delta_mib": 15168
+      },
+      "nfe": 8,
+      "resolution": "1024x1024",
+      "spec": {
+        "unet_name": "moss_base_turbo_v1_bf16_stochastic.safetensors",
+        "steps": 8,
+        "cfg": 1.0,
+        "use_slg22": false
+      }
+    },
+    "turbo_v1_tierB_bf16_10st": {
+      "name": "rtx4060ti/turbo_v1_tierB_bf16_10st",
+      "ok": true,
+      "warmup": {
+        "e2e_s": 31.9826,
+        "stages_s": {
+          "loader": 0.6443,
+          "te": 11.3635,
+          "dit": 19.1241,
+          "vae": 0.4726,
+          "other": 0.3759
+        },
+        "per_node_s": {
+          "4:VAELoader": 0.0834,
+          "6:EmptyFlux2LatentImage": 0.0042,
+          "1:UNETLoader": 0.0569,
+          "2:ModelSamplingAuraFlow": 0.005,
+          "9:BasicScheduler": 0.0023,
+          "10:KSamplerSelect": 0.0,
+          "3:CLIPLoader": 0.504,
+          "5:CLIPTextEncode": 11.3635,
+          "7:BasicGuider": 0.0,
+          "8:RandomNoise": 0.0001,
+          "11:SamplerCustomAdvanced": 19.1241,
+          "12:VAEDecode": 0.4726,
+          "13:SaveImage": 0.3643
+        }
+      },
+      "cold_prompt": {
+        "ok": true,
+        "n_runs": 3,
+        "e2e_s": {
+          "median": 16.6495,
+          "iqr": 0.1285,
+          "mean": 16.6209,
+          "min": 16.4781,
+          "max": 16.7351
+        },
+        "te_s": {
+          "median": 2.4377,
+          "iqr": 0.0782,
+          "mean": 2.4508,
+          "min": 2.3791,
+          "max": 2.5355
+        },
+        "dit_s": {
+          "median": 13.4944,
+          "iqr": 0.0491,
+          "mean": 13.4889,
+          "min": 13.4371,
+          "max": 13.5353
+        },
+        "vae_s": {
+          "median": 0.4129,
+          "iqr": 0.0278,
+          "mean": 0.3953,
+          "min": 0.3587,
+          "max": 0.4143
+        },
+        "loader_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "other_s": {
+          "median": 0.3442,
+          "iqr": 0.12,
+          "mean": 0.281,
+          "min": 0.1294,
+          "max": 0.3694
+        },
+        "raw_runs": [
+          {
+            "e2e_s": 16.7351,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 2.5355,
+              "dit": 13.4371,
+              "vae": 0.4129,
+              "other": 0.3442
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "6",
+              "9",
+              "10"
+            ]
+          },
+          {
+            "e2e_s": 16.4781,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 2.4377,
+              "dit": 13.4944,
+              "vae": 0.4143,
+              "other": 0.1294
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "6",
+              "9",
+              "10"
+            ]
+          },
+          {
+            "e2e_s": 16.6495,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 2.3791,
+              "dit": 13.5353,
+              "vae": 0.3587,
+              "other": 0.3694
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "6",
+              "9",
+              "10"
+            ]
+          }
+        ]
+      },
+      "cached_te": {
+        "ok": true,
+        "n_runs": 3,
+        "e2e_s": {
+          "median": 13.0687,
+          "iqr": 0.0922,
+          "mean": 13.0081,
+          "min": 12.8855,
+          "max": 13.07
+        },
+        "te_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dit_s": {
+          "median": 12.3655,
+          "iqr": 0.0139,
+          "mean": 12.3723,
+          "min": 12.3618,
+          "max": 12.3896
+        },
+        "vae_s": {
+          "median": 0.3671,
+          "iqr": 0.0018,
+          "mean": 0.3674,
+          "min": 0.3657,
+          "max": 0.3694
+        },
+        "loader_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "other_s": {
+          "median": 0.334,
+          "iqr": 0.1064,
+          "mean": 0.2636,
+          "min": 0.122,
+          "max": 0.3348
+        },
+        "raw_runs": [
+          {
+            "e2e_s": 12.8855,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 12.3896,
+              "vae": 0.3671,
+              "other": 0.122
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "9",
+              "10"
+            ]
+          },
+          {
+            "e2e_s": 13.07,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 12.3618,
+              "vae": 0.3694,
+              "other": 0.3348
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "9",
+              "10"
+            ]
+          },
+          {
+            "e2e_s": 13.0687,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 12.3655,
+              "vae": 0.3657,
+              "other": 0.334
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "9",
+              "10"
+            ]
+          }
+        ]
+      },
+      "vram_mib": {
+        "samples": 595,
+        "baseline_mib": 231,
+        "peak_mib": 15417,
+        "delta_mib": 15186
+      },
+      "nfe": 10,
+      "resolution": "1024x1024",
+      "spec": {
+        "unet_name": "moss_base_turbo_v1_bf16_stochastic.safetensors",
+        "steps": 10,
+        "cfg": 1.0,
+        "use_slg22": false
+      }
+    },
+    "turbo_v1_tierB_bf16_10st_single_style": {
+      "name": "rtx4060ti/turbo_v1_tierB_bf16_10st_single_style",
+      "ok": true,
+      "warmup": {
+        "e2e_s": 33.5276,
+        "stages_s": {
+          "loader": 0.6794,
+          "te": 12.1616,
+          "dit": 19.8621,
+          "vae": 0.4749,
+          "other": 0.343
+        },
+        "per_node_s": {
+          "5:VAELoader": 0.083,
+          "7:EmptyFlux2LatentImage": 0.0017,
+          "1:UNETLoader": 0.0254,
+          "2:LoraLoaderModelOnly": 0.0278,
+          "3:ModelSamplingAuraFlow": 0.0027,
+          "10:BasicScheduler": 0.0001,
+          "11:KSamplerSelect": 0.0001,
+          "4:CLIPLoader": 0.5432,
+          "6:CLIPTextEncode": 12.1616,
+          "8:BasicGuider": 0.0001,
+          "9:RandomNoise": 0.0001,
+          "12:SamplerCustomAdvanced": 19.8621,
+          "13:VAEDecode": 0.4749,
+          "14:SaveImage": 0.3382
+        }
+      },
+      "cold_prompt": {
+        "ok": true,
+        "n_runs": 3,
+        "e2e_s": {
+          "median": 16.999,
+          "iqr": 0.0369,
+          "mean": 16.9992,
+          "min": 16.9625,
+          "max": 17.0362
+        },
+        "te_s": {
+          "median": 2.445,
+          "iqr": 0.0645,
+          "mean": 2.4421,
+          "min": 2.3762,
+          "max": 2.5051
+        },
+        "dit_s": {
+          "median": 13.7578,
+          "iqr": 0.0095,
+          "mean": 13.7527,
+          "min": 13.7406,
+          "max": 13.7596
+        },
+        "vae_s": {
+          "median": 0.4181,
+          "iqr": 0.0035,
+          "mean": 0.4171,
+          "min": 0.4131,
+          "max": 0.4201
+        },
+        "loader_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "other_s": {
+          "median": 0.3547,
+          "iqr": 0.0575,
+          "mean": 0.3863,
+          "min": 0.3447,
+          "max": 0.4596
+        },
+        "raw_runs": [
+          {
+            "e2e_s": 17.0362,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 2.5051,
+              "dit": 13.7578,
+              "vae": 0.4181,
+              "other": 0.3547
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "7",
+              "10",
+              "11"
+            ]
+          },
+          {
+            "e2e_s": 16.9625,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 2.445,
+              "dit": 13.7596,
+              "vae": 0.4131,
+              "other": 0.3447
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "7",
+              "10",
+              "11"
+            ]
+          },
+          {
+            "e2e_s": 16.999,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 2.3762,
+              "dit": 13.7406,
+              "vae": 0.4201,
+              "other": 0.4596
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "7",
+              "10",
+              "11"
+            ]
+          }
+        ]
+      },
+      "cached_te": {
+        "ok": true,
+        "n_runs": 3,
+        "e2e_s": {
+          "median": 13.0987,
+          "iqr": 0.0876,
+          "mean": 13.0478,
+          "min": 12.9347,
+          "max": 13.1099
+        },
+        "te_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dit_s": {
+          "median": 12.3813,
+          "iqr": 0.0175,
+          "mean": 12.3886,
+          "min": 12.3748,
+          "max": 12.4098
+        },
+        "vae_s": {
+          "median": 0.37,
+          "iqr": 0.0234,
+          "mean": 0.3588,
+          "min": 0.3298,
+          "max": 0.3767
+        },
+        "loader_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "other_s": {
+          "median": 0.345,
+          "iqr": 0.0802,
+          "mean": 0.2976,
+          "min": 0.1938,
+          "max": 0.3541
+        },
+        "raw_runs": [
+          {
+            "e2e_s": 13.1099,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 12.3813,
+              "vae": 0.37,
+              "other": 0.3541
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "10",
+              "11"
+            ]
+          },
+          {
+            "e2e_s": 13.0987,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 12.3748,
+              "vae": 0.3767,
+              "other": 0.345
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "10",
+              "11"
+            ]
+          },
+          {
+            "e2e_s": 12.9347,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 12.4098,
+              "vae": 0.3298,
+              "other": 0.1938
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "10",
+              "11"
+            ]
+          }
+        ]
+      },
+      "vram_mib": {
+        "samples": 608,
+        "baseline_mib": 249,
+        "peak_mib": 15417,
+        "delta_mib": 15168
+      },
+      "nfe": 10,
+      "resolution": "1024x1024",
+      "spec": {
+        "unet_name": "moss_base_turbo_v1_bf16_stochastic.safetensors",
+        "loras": [
+          [
+            "moss\\arknightsof_moss_v2.safetensors",
+            0.85
+          ]
+        ],
+        "lora_delivery": "vanilla",
+        "steps": 10,
+        "cfg": 1.0,
+        "use_slg22": false
+      }
+    },
+    "turbo_v1_tierB_bf16_10st_dual_lora": {
+      "name": "rtx4060ti/turbo_v1_tierB_bf16_10st_dual_lora",
+      "ok": true,
+      "warmup": {
+        "e2e_s": 33.7063,
+        "stages_s": {
+          "loader": 0.7005,
+          "te": 12.0606,
+          "dit": 20.3417,
+          "vae": 0.4744,
+          "other": 0.126
+        },
+        "per_node_s": {
+          "6:VAELoader": 0.08,
+          "8:EmptyFlux2LatentImage": 0.0026,
+          "1:UNETLoader": 0.0306,
+          "2:LoraLoaderModelOnly": 0.0251,
+          "3:LoraLoaderModelOnly": 0.02,
+          "4:ModelSamplingAuraFlow": 0.0001,
+          "11:BasicScheduler": 0.002,
+          "12:KSamplerSelect": 0.0001,
+          "5:CLIPLoader": 0.5448,
+          "7:CLIPTextEncode": 12.0606,
+          "9:BasicGuider": 0.0024,
+          "10:RandomNoise": 0.0001,
+          "13:SamplerCustomAdvanced": 20.3417,
+          "14:VAEDecode": 0.4744,
+          "15:SaveImage": 0.1188
+        }
+      },
+      "cold_prompt": {
+        "ok": true,
+        "n_runs": 3,
+        "e2e_s": {
+          "median": 17.2334,
+          "iqr": 0.4777,
+          "mean": 17.5041,
+          "min": 17.1617,
+          "max": 18.1171
+        },
+        "te_s": {
+          "median": 2.4229,
+          "iqr": 0.4557,
+          "mean": 2.7051,
+          "min": 2.3905,
+          "max": 3.3018
+        },
+        "dit_s": {
+          "median": 14.0301,
+          "iqr": 0.0179,
+          "mean": 14.0253,
+          "min": 14.005,
+          "max": 14.0408
+        },
+        "vae_s": {
+          "median": 0.4214,
+          "iqr": 0.0082,
+          "mean": 0.424,
+          "min": 0.4171,
+          "max": 0.4336
+        },
+        "loader_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "other_s": {
+          "median": 0.3472,
+          "iqr": 0.0014,
+          "mean": 0.347,
+          "min": 0.3455,
+          "max": 0.3482
+        },
+        "raw_runs": [
+          {
+            "e2e_s": 18.1171,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 3.3018,
+              "dit": 14.0301,
+              "vae": 0.4336,
+              "other": 0.3472
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "8",
+              "11",
+              "12"
+            ]
+          },
+          {
+            "e2e_s": 17.2334,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 2.4229,
+              "dit": 14.0408,
+              "vae": 0.4214,
+              "other": 0.3482
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "8",
+              "11",
+              "12"
+            ]
+          },
+          {
+            "e2e_s": 17.1617,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 2.3905,
+              "dit": 14.005,
+              "vae": 0.4171,
+              "other": 0.3455
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "8",
+              "11",
+              "12"
+            ]
+          }
+        ]
+      },
+      "cached_te": {
+        "ok": true,
+        "n_runs": 3,
+        "e2e_s": {
+          "median": 13.1117,
+          "iqr": 0.013,
+          "mean": 13.1137,
+          "min": 13.1017,
+          "max": 13.1278
+        },
+        "te_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dit_s": {
+          "median": 12.385,
+          "iqr": 0.0174,
+          "mean": 12.3942,
+          "min": 12.3815,
+          "max": 12.4162
+        },
+        "vae_s": {
+          "median": 0.3869,
+          "iqr": 0.0336,
+          "mean": 0.3813,
+          "min": 0.3449,
+          "max": 0.4121
+        },
+        "loader_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "other_s": {
+          "median": 0.3432,
+          "iqr": 0.03,
+          "mean": 0.3358,
+          "min": 0.3021,
+          "max": 0.3621
+        },
+        "raw_runs": [
+          {
+            "e2e_s": 13.1017,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 12.385,
+              "vae": 0.4121,
+              "other": 0.3021
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "11",
+              "12"
+            ]
+          },
+          {
+            "e2e_s": 13.1278,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 12.4162,
+              "vae": 0.3449,
+              "other": 0.3621
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "11",
+              "12"
+            ]
+          },
+          {
+            "e2e_s": 13.1117,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 12.3815,
+              "vae": 0.3869,
+              "other": 0.3432
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "11",
+              "12"
+            ]
+          }
+        ]
+      },
+      "vram_mib": {
+        "samples": 614,
+        "baseline_mib": 249,
+        "peak_mib": 15417,
+        "delta_mib": 15168
+      },
+      "nfe": 10,
+      "resolution": "1024x1024",
+      "spec": {
+        "unet_name": "moss_base_turbo_v1_bf16_stochastic.safetensors",
+        "loras": [
+          [
+            "femme_soule_pub\\moss_femme_soule_v1.safetensors",
+            0.8
+          ],
+          [
+            "moss\\icebrush_moss_v2.safetensors",
+            0.65
+          ]
+        ],
+        "lora_delivery": "vanilla",
+        "steps": 10,
+        "cfg": 1.0,
+        "use_slg22": false
+      }
+    },
+    "base50_bf16": {
+      "name": "rtx4060ti/base50_bf16",
+      "ok": true,
+      "warmup": {
+        "e2e_s": 142.5954,
+        "stages_s": {
+          "loader": 0.6876,
+          "te": 12.4829,
+          "dit": 128.8785,
+          "vae": 0.4162,
+          "other": 0.1279
+        },
+        "per_node_s": {
+          "5:VAELoader": 0.0831,
+          "8:EmptyFlux2LatentImage": 0.0007,
+          "1:UNETLoader": 0.0818,
+          "2:ModelSamplingAuraFlow": 0.0023,
+          "3:SkipLayerGuidanceDiTSimple": 0.0,
+          "11:BasicScheduler": 0.0,
+          "12:KSamplerSelect": 0.0,
+          "4:CLIPLoader": 0.5228,
+          "7:CLIPTextEncode": 11.3629,
+          "6:CLIPTextEncode": 1.12,
+          "9:CFGGuider": 0.0041,
+          "10:RandomNoise": 0.0,
+          "13:SamplerCustomAdvanced": 128.8785,
+          "14:VAEDecode": 0.4162,
+          "15:SaveImage": 0.1207
+        }
+      },
+      "cold_prompt": {
+        "ok": true,
+        "n_runs": 2,
+        "e2e_s": {
+          "median": 130.5705,
+          "iqr": 5.2896,
+          "mean": 130.5705,
+          "min": 125.2809,
+          "max": 135.8602
+        },
+        "te_s": {
+          "median": 5.1779,
+          "iqr": 2.728,
+          "mean": 5.1779,
+          "min": 2.4499,
+          "max": 7.9059
+        },
+        "dit_s": {
+          "median": 124.6021,
+          "iqr": 2.5952,
+          "mean": 124.6021,
+          "min": 122.007,
+          "max": 127.1973
+        },
+        "vae_s": {
+          "median": 0.4063,
+          "iqr": 0.0021,
+          "mean": 0.4063,
+          "min": 0.4042,
+          "max": 0.4084
+        },
+        "loader_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "other_s": {
+          "median": 0.3806,
+          "iqr": 0.0307,
+          "mean": 0.3806,
+          "min": 0.35,
+          "max": 0.4113
+        },
+        "raw_runs": [
+          {
+            "e2e_s": 135.8602,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 7.9059,
+              "dit": 127.1973,
+              "vae": 0.4042,
+              "other": 0.35
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "7",
+              "8",
+              "11",
+              "12"
+            ]
+          },
+          {
+            "e2e_s": 125.2809,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 2.4499,
+              "dit": 122.007,
+              "vae": 0.4084,
+              "other": 0.4113
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "7",
+              "8",
+              "11",
+              "12"
+            ]
+          }
+        ]
+      },
+      "cached_te": {
+        "ok": true,
+        "n_runs": 2,
+        "e2e_s": {
+          "median": 121.6171,
+          "iqr": 0.0265,
+          "mean": 121.6171,
+          "min": 121.5906,
+          "max": 121.6436
+        },
+        "te_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dit_s": {
+          "median": 120.8896,
+          "iqr": 0.0238,
+          "mean": 120.8896,
+          "min": 120.8658,
+          "max": 120.9134
+        },
+        "vae_s": {
+          "median": 0.3425,
+          "iqr": 0.0295,
+          "mean": 0.3425,
+          "min": 0.3129,
+          "max": 0.372
+        },
+        "loader_s": {
+          "median": 0.0,
+          "iqr": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "other_s": {
+          "median": 0.3795,
+          "iqr": 0.0282,
+          "mean": 0.3795,
+          "min": 0.3513,
+          "max": 0.4077
+        },
+        "raw_runs": [
+          {
+            "e2e_s": 121.6436,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 120.9134,
+              "vae": 0.372,
+              "other": 0.3513
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "11",
+              "12"
+            ]
+          },
+          {
+            "e2e_s": 121.5906,
+            "stages_s": {
+              "loader": 0.0,
+              "te": 0.0,
+              "dit": 120.8658,
+              "vae": 0.3129,
+              "other": 0.4077
+            },
+            "cached_nodes": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7",
+              "8",
+              "9",
+              "11",
+              "12"
+            ]
+          }
+        ]
+      },
+      "vram_mib": {
+        "samples": 3145,
+        "baseline_mib": 249,
+        "peak_mib": 15417,
+        "delta_mib": 15168
+      },
+      "nfe": 100,
+      "resolution": "1024x1024",
+      "spec": {
+        "unet_name": "moss_image_base_bf16.safetensors",
+        "steps": 50,
+        "cfg": 3.0,
+        "use_slg22": true
+      }
+    }
+  }
+}

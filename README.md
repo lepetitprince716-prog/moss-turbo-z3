@@ -1,0 +1,118 @@
+<p align="center">
+  <img src="figures/cover_editorial.jpg" alt="MOSS-Image-Base Turbo v1" width="100%">
+</p>
+
+<h1 align="center">MOSS-Image-Base Turbo v1</h1>
+
+<p align="center">
+  <strong>10-step CFG-free distillation, Regular-Hadamard H<sub>256</sub> INT8 pre-merge, and systems stacking for OpenMOSS-Team/MOSS-Image-Base</strong>
+</p>
+
+<p align="center">
+  <a href="https://huggingface.co/kefallrain/moss-turbo-z3">HuggingFace Weights (Apache-2.0)</a> ·
+  <a href="https://lepetitprince716-prog.github.io/moss-turbo-z3/">Interactive Showcase</a> ·
+  <a href="README.zh-CN.md">中文文档</a> ·
+  <a href="AGENTS_QUICKSTART.md">Agent Quickstart</a> ·
+  <a href="docs/TECH_REPORT_EN.md">Technical Report</a>
+</p>
+
+---
+
+**MOSS-Image-Base Turbo v1** cuts `OpenMOSS-Team/MOSS-Image-Base` generation from **100 DiT passes** (50 steps, CFG 3.0, Skip-Layer Guidance) down to **10 passes** (8 for drafts) at **CFG 1.0** with plain `euler` / `simple` (`shift = 5.0`), while keeping unmodified third-party MOSS-Image-Base style and character LoRAs drop-in compatible.
+
+- **RTX 5080 16 GB (`1024×1024`)**: `49.28 s` BF16 / `18.15 s` INT8 → **`2.89 s`** uncached / **`1.99 s`** cached-TE (**`8.70×`** cached over matched INT8), or **`2.35 s`** uncached (**`21.0×`** over BF16 Base, **`-2.99 GiB`** VRAM at `12.09 GiB`) stacked with the stripped `w4a8_slim` Qwen3.5-9B text encoder.
+- **RTX 4060 Ti 16 GB (Vanilla ComfyUI 0.42.1, zero custom nodes)**: `130.57 s` BF16 / `48.13 s` INT8 → **`7.54 s`** fresh / **`5.47 s`** cached (**`8.41×`** cached) at 10 steps, `6.58 s` / `4.32 s` at 8 steps.
+- **Zero-Shot Unseen LoRA Fidelity**: Ranks **#1** in paired unseen-LoRA semantic shift alignment (`SigLIP-2 dir = 0.3133`) and preserves both character anatomy and style lighting under simultaneous Character + Style dual-LoRA stacking on ComfyUI 0.46+ with zero per-step overhead (`1.97 s` cached).
+
+---
+
+## 3-Step Quickstart (ComfyUI, Zero Custom Nodes Required)
+
+### Step 1: Download ONE Weight File
+Grab the variant matching your GPU from **[huggingface.co/kefallrain/moss-turbo-z3](https://huggingface.co/kefallrain/moss-turbo-z3)**:
+
+| GPU VRAM | File to Download | Size | Target Folder |
+|---|---|---:|---|
+| **8–16 GB (Recommended default)** | `moss_base_turbo_v1_int8_convrot.safetensors` | 5.04 GiB | `ComfyUI/models/diffusion_models/` |
+| **24 GB+ / Unified Memory** | `moss_base_turbo_v1_bf16_stochastic.safetensors` | 9.47 GiB | `ComfyUI/models/diffusion_models/` |
+| **Add to another Base merge (LoRA)** | `moss_base_turbo_v1_comfy_fused_qkv.safetensors` | 1.48 GiB | `ComfyUI/models/loras/` |
+| **Training / Diffusers Split-QKV LoRA** | `moss_base_turbo_v1_split_qkv.safetensors` | 1.11 GiB | Research / custom loaders |
+
+Keep the standard MOSS-Image text encoder (`qwen3.5_9b_bf16.safetensors` in `ComfyUI/models/text_encoders/`, or `qwen3.5_9b_w4a8_slim.safetensors` to save `2.99 GiB` VRAM and cut cold encode latency) and VAE (`flux2-vae_small.safetensors` in `ComfyUI/models/vae/`).
+
+### Step 2: Load a Ready-to-Run Workflow
+Drag and drop into ComfyUI (or POST the `.api.json` directly):
+- **Zero custom nodes (vanilla ComfyUI 0.42+)**: [`workflows/moss_base_turbo_10nfe_vanilla.api.json`](workflows/moss_base_turbo_10nfe_vanilla.api.json) / [`workflows/moss_base_turbo_10nfe.json`](workflows/moss_base_turbo_10nfe.json)
+- **Fastest + lowest VRAM (`w4a8_slim` TE stacked)**: [`workflows/moss_base_turbo_w4a8_10nfe.api.json`](workflows/moss_base_turbo_w4a8_10nfe.api.json)
+- **Attachable LoRA graph**: [`workflows/moss_base_turbo_lora_10nfe.json`](workflows/moss_base_turbo_lora_10nfe.json)
+
+### Step 3: Lock These 5 Settings and Click Queue
+- `Steps`: **`10`** (production) or **`8`** (fast draft)
+- `CFG`: **`1.0`**
+- `Sampler`: **`euler`**
+- `Scheduler`: **`simple`**
+- `ModelSamplingAuraFlow shift`: **`5.0`**
+
+> **Do NOT enable on Turbo v1**: (1) Do not attach `SkipLayerGuidance` (SLG-22); (2) Do not raise CFG to 3.0; (3) Do not stack `AB2` or `tcfg` zero-training samplers (plain `euler` is cleaner and avoids `+3.1..+3.9` lightness overshoot); (4) Do not mix `MOSS-Image-SFT` LoRAs: only stack `MOSS-Image-Base` LoRAs.
+
+For coding agents, MCP callers, and headless Python scripts, see **[`AGENTS_QUICKSTART.md`](AGENTS_QUICKSTART.md)** and **[`llms.txt`](llms.txt)**.
+
+---
+
+## Visual Proof & Head-to-Head Market Comparison
+
+<p align="center">
+  <img src="figures/fig6_visual_gallery_matrix.jpg" alt="Base 50-step vs Turbo v1 10-step Visual Gallery" width="100%">
+</p>
+
+### Head-to-Head Against Public MOSS-Image-Base Distillations (RTX 5080, N=24)
+
+<p align="center">
+  <img src="figures/fig7_competitors_visual_compare.jpg" alt="6-Way Competitor Visual Comparison" width="100%">
+</p>
+
+| Method (INT8 Base, N=24) | NFE / Sampler | Median DiT | DINOv2 | SigLIP-2 Img | SigLIP-2 Txt | Chroma / Lap | Unseen-LoRA Shift Dir | 4-Seed DINOv2 Div |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **Base 50-step INT8** (Ref) | 100 / Euler CFG 3 | 16.61 s | 1.0000 | 1.0000 | 0.1958 | 1.000 / 1.000 | 1.0000 | 0.2442 (100.0%) |
+| **Turbo v1 INT8 10st (Ours)** | 10 / Euler CFG 1 | 2.03 s | 0.7783 | 0.9414 | 0.2017 | **0.985** / 0.791 | **0.3133 (#1)** | 0.1843 (75.5%) |
+| **Turbo v1 INT8 8st (Ours)** | 8 / Euler CFG 1 | 1.71 s | 0.7838 | **0.9465 (#1)** | **0.2050 (#1)** | **1.014** / 0.731 | - |: |
+| **Turbo v1 + W4A8 TE (Ours)** | 10 / Euler CFG 1 | 1.70 s (`2.35 s` cold) | 0.7826 | 0.9454 | 0.2007 | **0.993** / 0.781 | - |: |
+| HaDeS v2 (Community LoRA) | 8 / Euler CFG 1 | 1.40 s | **0.7953** | 0.9424 | 0.2011 | 0.988 / 0.822 | 0.2771 | **0.2065 (84.5%)** |
+| lvladikov 4-step (LoRA) | 4 / Custom Sigmas | 0.72 s | 0.7276 | 0.9201 | 0.2079 | 1.340 / 1.628 | 0.1988 | 0.1126 (46.1%) |
+| data-archetype DMD2 v2 | 8 / LCM shift 4.48 | 4.61 s | 0.7254 | 0.9229 | 0.2013 | 0.927 / 0.673 | 0.2821 | 0.1705 (69.8%) |
+| lodestones base8 (LoRA) | 8 / Euler CFG 1 | 1.40 s | 0.7830 | 0.9376 | 0.1970 | 1.156 / 0.601 | - |: |
+| Plain Base 10st (No Distill) | 10 / Euler CFG 1 | 2.02 s | 0.6051 | 0.8709 | 0.1701 | 0.943 / 0.474 | - |: |
+
+---
+
+## Benchmarks & Engineering Highlights
+
+<p align="center">
+  <img src="figures/card2.png" alt="Four Changes from 49.28s to 2.35s" width="100%">
+</p>
+
+<p align="center">
+  <img src="figures/card3.png" alt="RTX 5080 and RTX 4060 Ti Stage-Split Benchmarks" width="100%">
+</p>
+
+<p align="center">
+  <img src="figures/card4.png" alt="Regular-Hadamard H256 INT8 Quantization Error" width="100%">
+</p>
+
+<p align="center">
+  <img src="figures/card5.png" alt="Two-Stage Distillation Dynamics and Polish" width="100%">
+</p>
+
+### Single-GPU Training & Export Summary
+- **Architecture**: Shared-backbone `DualAdapterLinear` across **256 projections** (all 42 DiT blocks at student rank 256 / critic rank 128 + 4 timestep/modulation heads at rank 64) trained directly on ComfyUI's discrete `shift=5.0` strided grid (`N ∈ {8, 10, 12}`).
+- **Objective**: Stage 1 2-substep midpoint tangent warm-up (`1–250`) + critic pre-fit + Stage 2 purified eDMD (`eDMD-PT` + `PDMD` orthogonal projection + `SAP-DMD` spectral amplitude purification) + **Symmetric Style-LoRA-Dropout** (`W_eff` shared across teacher, student, and critic) + 300-step Phase 2 anti-collapse tail polish (`651–950`).
+- **Hardware**: Runs on a single GPU without pre-rendered teacher datasets (`1× A100-SXM4 40GB` steps 1–500 & 901–950 at **`29.10 GiB`** peak VRAM, `1× H100 80GB` steps 501–900, 0 NaNs); pure-CPU export generates all 4 release artifacts from one FP32 merged master in `1m 38s`.
+- Full distillation and export source code lives in [`training/`](training/) and the complete paper-length reports live in [`docs/TECH_REPORT_EN.md`](docs/TECH_REPORT_EN.md) and [`docs/TECH_REPORT_ZH.md`](docs/TECH_REPORT_ZH.md).
+
+## Known Limitations
+- Extreme dark chiaroscuro scenes can lift shadow luminance slightly vs. 50-step CFG 3.0 (`+2.26` OKLab mean `dL`).
+- Very fine translucent wet fabric or tiny crowded background fingers/toes can soften slightly vs. 50-step Base (`Lap 0.403` on bare hand close-ups); use local inpainting or zero-training `tcfg_20`/`tcfg_15_reuse20` when exact micro-texture parity is critical.
+- Strictly distilled from `OpenMOSS-Team/MOSS-Image-Base`; do not cross-mix with `MOSS-Image-SFT` weights or SFT LoRAs.
+
+## License & Attribution
+Released under the **[Apache-2.0 License](LICENSE)**, matching upstream [`OpenMOSS-Team/MOSS-Image-Base`](https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base).

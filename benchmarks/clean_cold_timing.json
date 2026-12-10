@@ -1,0 +1,106 @@
+{
+  "base50_int8_bf16te": {
+    "runs": [
+      {
+        "e2e_s": 18.694,
+        "te_s": 0.558,
+        "dit_s": 17.265,
+        "vae_s": 0.068
+      },
+      {
+        "e2e_s": 18.15,
+        "te_s": 0.639,
+        "dit_s": 16.555,
+        "vae_s": 0.13
+      },
+      {
+        "e2e_s": 18.135,
+        "te_s": 0.565,
+        "dit_s": 16.612,
+        "vae_s": 0.122
+      }
+    ],
+    "median_e2e_s": 18.15,
+    "median_te_s": 0.565,
+    "median_dit_s": 16.612,
+    "all_te_nonzero": true
+  },
+  "turbo_v1_int8_10st_bf16te": {
+    "runs": [
+      {
+        "e2e_s": 2.893,
+        "te_s": 0.595,
+        "dit_s": 2.026,
+        "vae_s": 0.124
+      },
+      {
+        "e2e_s": 2.885,
+        "te_s": 0.588,
+        "dit_s": 2.03,
+        "vae_s": 0.121
+      },
+      {
+        "e2e_s": 3.59,
+        "te_s": 0.579,
+        "dit_s": 2.028,
+        "vae_s": 0.122
+      }
+    ],
+    "median_e2e_s": 2.893,
+    "median_te_s": 0.588,
+    "median_dit_s": 2.028,
+    "all_te_nonzero": true
+  },
+  "turbo_v1_int8_10st_w4a8te": {
+    "runs": [
+      {
+        "e2e_s": 2.371,
+        "te_s": 0.384,
+        "dit_s": 1.709,
+        "vae_s": 0.102
+      },
+      {
+        "e2e_s": 2.347,
+        "te_s": 0.391,
+        "dit_s": 1.696,
+        "vae_s": 0.119
+      },
+      {
+        "e2e_s": 2.315,
+        "te_s": 0.371,
+        "dit_s": 1.695,
+        "vae_s": 0.099
+      }
+    ],
+    "median_e2e_s": 2.347,
+    "median_te_s": 0.384,
+    "median_dit_s": 1.696,
+    "all_te_nonzero": true
+  },
+  "turbo_v1_int8_8st_bf16te": {
+    "runs": [
+      {
+        "e2e_s": 2.551,
+        "te_s": 0.563,
+        "dit_s": 1.718,
+        "vae_s": 0.124
+      },
+      {
+        "e2e_s": 2.545,
+        "te_s": 0.556,
+        "dit_s": 1.706,
+        "vae_s": 0.123
+      },
+      {
+        "e2e_s": 2.554,
+        "te_s": 0.566,
+        "dit_s": 1.714,
+        "vae_s": 0.121
+      }
+    ],
+    "median_e2e_s": 2.551,
+    "median_te_s": 0.563,
+    "median_dit_s": 1.714,
+    "all_te_nonzero": true
+  }
+}

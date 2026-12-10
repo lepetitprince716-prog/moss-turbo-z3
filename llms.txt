@@ -1,0 +1,22 @@
+# MOSS-Image-Base Turbo v1
+
+> 10-step CFG-free distillation, Regular-Hadamard H256 INT8 pre-merge, and ComfyUI systems stacking for OpenMOSS-Team/MOSS-Image-Base (Apache-2.0).
+
+## Key Resources
+- [README (English)](README.md): 3-step quickstart, benchmarks, competitor table, and visual galleries.
+- [README (Chinese)](README.zh-CN.md): Full Chinese guide and benchmarks.
+- [Agent Quickstart](AGENTS_QUICKSTART.md): Hard runtime invariants, SHA-256 checksums, and zero-dependency Python ComfyUI API caller.
+- [Technical Report (EN)](docs/TECH_REPORT_EN.md): Full distillation, H256 INT8 export, systems stacking, and 12-arm competitor report.
+- [Technical Report (ZH)](docs/TECH_REPORT_ZH.md): Chinese technical report.
+- [Vanilla ComfyUI Workflow](workflows/moss_base_turbo_10nfe_vanilla.api.json): Zero-custom-node 10-step INT8 API graph.
+- [Stacked W4A8 TE Workflow](workflows/moss_base_turbo_w4a8_10nfe.api.json): 2.35 s uncached / 12.09 GiB peak VRAM API graph.
+- [Training & Export Source](training/): Shared-backbone dual-adapter trainer and 4-variant CPU exporter.
+- [Weights on HuggingFace](https://huggingface.co/kefallrain/moss-turbo-z3): Standalone INT8 ConvRot (5.04 GiB), Stochastic BF16 (9.47 GiB), ComfyUI Fused-QKV LoRA (1.48 GiB), Split-QKV LoRA (1.11 GiB).
+
+## Mandatory Inference Parameters
+- steps: 10 (or 8 for drafts)
+- cfg: 1.0 (no SkipLayerGuidance)
+- sampler: euler
+- scheduler: simple
+- ModelSamplingAuraFlow shift: 5.0
+- Base-native LoRAs only (never mix MOSS-Image-SFT LoRAs)

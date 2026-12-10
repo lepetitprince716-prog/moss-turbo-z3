@@ -1,0 +1,17 @@
+{
+  "lv4_4step": {
+    "pixel_rmse": 75.94,
+    "dino_div": 0.1126,
+    "siglip_div": 0.0335
+  },
+  "hades_v2_8st": {
+    "pixel_rmse": 76.89,
+    "dino_div": 0.2065,
+    "siglip_div": 0.0566
+  },
+  "dmd2_v2_lcm8": {
+    "pixel_rmse": 70.19,
+    "dino_div": 0.1705,
+    "siglip_div": 0.0487
+  }
+}
