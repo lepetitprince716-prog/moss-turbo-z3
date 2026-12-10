@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MOSS-Image-Base Turbo v1 · 10-step distillation</title>
 <meta name="description" content="MOSS-Image-Base Turbo v1 renders a 1024×1024 image in 2.44 s instead of 49.28 s on an RTX 5080 16GB, with INT8 weights and support for MOSS-Image-Base LoRAs.">
-<meta name="theme-color" content="#F5F2EA">
+<meta name="theme-color" content="#090E0C">
 <link rel="stylesheet" href="assets/styles.css">
 <script src="assets/data.js" defer></script>
 <script src="assets/charts.js" defer></script>
@@ -17,7 +17,8 @@
 <header class="top"><div class="wrap"><a class="wordmark" href="#hero">MOSS-Image-Base Turbo v1</a><nav aria-label="Sections"><a href="#compare">Compare</a><a href="#speed">Speed</a><a href="#run">Run it</a><a href="#quickstart">Quickstart</a><a href="#tables">Benchmarks</a></nav></div></header>
 <main id="main">
 <section id="hero" class="hero wrap">
-<h1>MOSS-Image-Base Turbo v1</h1>
+<p class="kicker"><span class="dot" aria-hidden="true"></span>MOSS · 10-STEP DISTILLATION &amp; H256 INT8 · APACHE-2.0</p>
+<h1>MOSS-Image-Base <em>Turbo v1</em></h1>
 <p class="lede">Ten diffusion passes instead of a hundred. A 1024×1024 image that took 49.28 s now takes 2.44 s on one RTX 5080, and your MOSS-Image-Base LoRAs keep working.</p>
 <div class="race" id="race" role="group" aria-label="Render race on RTX 5080 16GB: Base 50-step finishes in 49.28 s, Turbo v1 in 2.44 s">
 <div class="lane" data-lane="base"><div class="lane-head"><div><div class="lane-name">Base 50-step</div><div class="lane-cfg">BF16 · 100 forward passes</div></div><div class="lane-read"><span class="lane-pass">100 of 100 passes</span><span class="lane-clock">49.28 s</span></div></div><div class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
@@ -45,7 +46,7 @@
 <canvas class="loupe" hidden></canvas>
 <span class="cmp-label l">Base 50-step · 18.2 s</span>
 <span class="cmp-label r">Turbo v1 · 10 steps INT8 · 3.0 s</span>
-<div class="cmp-handle" role="slider" tabindex="0" aria-label="Image comparison divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% Base 50-step, 50% Turbo v1"><span class="grip"><svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5" fill="none" stroke="#1C1B18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+<div class="cmp-handle" role="slider" tabindex="0" aria-label="Image comparison divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% Base 50-step, 50% Turbo v1"><span class="grip"><svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
 </div>
 <figcaption class="cmp-cap"><span><span id="cmpKind">Base model, no LoRA</span> · <span id="cmpRes">1248×832</span> · render times are 1024×1024 medians</span><button class="btn soft" id="loupeBtn" type="button" aria-pressed="false">2× loupe</button></figcaption>
 </figure>

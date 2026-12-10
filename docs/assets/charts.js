@@ -3,7 +3,7 @@
 "use strict";
 const NS = {};
 (function partCore(NS) {
-  const P = { paper: '#F5F2EA', plate: '#EAE5DA', ink: '#1C1B18', ink2: '#5B574F', grid: '#E3DDD0', axis: '#C4BCAD', turbo: '#D6461C', zero: '#3B6CA8', base: '#898276', te: '#B9B1A3', dark: '#4A463F', white: '#FFFFFF' };
+  const P = { paper: '#090E0C', plate: '#121C17', ink: '#ECF3ED', ink2: '#8FA899', grid: '#1B2B23', axis: '#3C5447', turbo: '#7DE08A', zero: '#65BBD0', base: '#62786C', te: '#283931', dark: '#C5DACB', white: '#090E0C' };
   const FAM = { base: P.base, zero: P.zero, turbo: P.turbo };
   const TYPE = {
     web: { tick: 12, label: 13, small: 12, title: 14, big: 15, line: 1, dot: 4.5, bar: 22, gap: 2 },
