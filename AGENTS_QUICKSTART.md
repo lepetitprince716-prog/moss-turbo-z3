@@ -7,7 +7,7 @@ Machine-readable integration contract for coding agents, MCP servers, and headle
 - **Model repo**: `huggingface.co/kefallrain/moss-turbo-z3` (Apache-2.0)
 - **Primary UNET (8–16 GB GPUs)**: `moss_base_turbo_v1_int8_convrot.safetensors` (`5.04 GiB`, SHA-256 `534dd15d2cc356c331c56116dea389ab4951be55f0fc30e67267de2e39b0c975`)
 - **Full-precision UNET (24 GB+ GPUs)**: `moss_base_turbo_v1_bf16_stochastic.safetensors` (`9.47 GiB`, SHA-256 `33906836efbcd0cf7b5e98eb1ccb5ea9f4e18bd48778154721e499f4f16da48c`)
-- **Attachable ComfyUI Fused-QKV LoRA**: `moss_base_turbo_v1_comfy_fused_qkv.safetensors` (`1.48 GiB`, SHA-256 `984905b9849d6bf96cc222a1b43b6df1e6318f8f7b5be002a148179c2695e2f9`)
+- **Attachable ComfyUI Fused-QKV LoRA**: `moss_base_turbo_v1_comfy_fused_qkv.safetensors` (`1.48 GiB`, SHA-256 `93a615afb1b51d93733a2d5f74ca6a93c40f0dc7792579e8ef4d77d4f2734ca9`)
 - **Text Encoder**: `qwen3.5_9b_w4a8_slim.safetensors` via `MOSSSlimCLIPLoader` (`2.35 s` uncached, `12.09 GiB` VRAM on RTX 5080) OR `qwen3.5_9b_bf16.safetensors` via vanilla `CLIPLoader(type="moss_image")` (`2.89 s` uncached).
 - **VAE**: `flux2-vae_small.safetensors`
 - **Locked sampling parameters**:
