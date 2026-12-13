@@ -2,7 +2,7 @@
   <img src="figures/cover_editorial.jpg" alt="MOSS-Image-Base Turbo v1" width="100%">
 </p>
 
-<h1 align="center">MOSS-Image-Base Turbo v1</h1>
+<h1 align="center">MOSS-Image-Base Turbo v1.1</h1>
 
 <p align="center">
   <strong>10-step CFG-free distillation, Regular-Hadamard H<sub>256</sub> INT8 pre-merge, and systems stacking for OpenMOSS-Team/MOSS-Image-Base</strong>
@@ -30,6 +30,36 @@
 - **RTX 5080 16 GB (`1024×1024`)**: `49.28 s` BF16 / `18.15 s` INT8 → **`2.89 s`** uncached / **`1.99 s`** cached-TE (**`8.70×`** cached over matched INT8), or **`2.35 s`** uncached (**`21.0×`** over BF16 Base, **`-2.99 GiB`** VRAM at `12.09 GiB`) stacked with the stripped `w4a8_slim` Qwen3.5-9B text encoder.
 - **RTX 4060 Ti 16 GB (Vanilla ComfyUI 0.42.1, zero custom nodes)**: `130.57 s` BF16 / `48.13 s` INT8 → **`7.54 s`** fresh / **`5.47 s`** cached (**`8.41×`** cached) at 10 steps, `6.58 s` / `4.32 s` at 8 steps.
 - **Zero-Shot Unseen LoRA Fidelity**: Ranks **#1** in paired unseen-LoRA semantic shift alignment (`SigLIP-2 dir = 0.3133`) and preserves both character anatomy and style lighting under simultaneous Character + Style dual-LoRA stacking on ComfyUI 0.46+ with zero per-step overhead (`1.97 s` cached).
+
+---
+
+## What's New in v1.1 (Dual-Tier Lineup)
+
+**MOSS-Image-Base Turbo v1.1** upgrades the release into two tiers using a `tail-dense (p=1.4)` sigma schedule (`CFG 1.0`, `euler`, `shift = 5.0`, no SLG):
+
+- **`v1.1` (10-Step Quality)**: Same 10-step speed as v1 with stronger structure and detail (`SSIM 0.534 → 0.568` open / `0.510 → 0.541` held-out; `rho_high +29%`). Ships standalone `INT8 ConvRot` (`5.06 GiB`) + dual-format LoRAs.
+- **`v1.1-Fast` (8-Step Daily / 6-Step Draft)**: New dual-format LoRA cutting DiT latency by **`~16%`** (8 steps) and **`~32%`** (6 steps) while still outperforming `v1` 10-step across both 32-prompt benchmarks.
+- **Measured Latency**: `1024×1024` DiT medians — **RTX 5080**: `v1.1` 10st **`1.72–1.74 s`**; **RTX 4060 Ti**: `v1.1` 10st **`5.72–5.94 s`** → `v1.1-Fast` 8st **`4.84–5.01 s`** → 6st **`3.90–4.05 s`**. Full end-to-end (`896×1280`, fresh `Qwen3.5-9B` + Turbo & Style dual-LoRA + VAE): **RTX 5080** **`4.17 s` → `3.17 s`**; **RTX 4060 Ti** **`9.44 s` → `7.96 s`**.
+- **Honest Trade-offs (kept unedited in the comparison grid below)**:
+  - **Over-brightening from `v1` is NOT resolved in `v1.1` (slated for `v1.2`)**: Across all 64 paired test prompts (`0–255` mean luminance), `v1.1` 10-step still renders brighter than 50-step Base on `29/64` scenes (`>+5/255`; mean `+4.65` open / `+3.78` held-out, sunlit/canopy peaks `+14` to `+16`). `v1.1-Fast` 8-step stays closer in overall mean brightness (`+1.00` / `+1.15`) but lifts deep 5% blacks more visibly (`+5.11` held-out), and should stay at `6–8` steps (10+ steps worsens exposure drift and lowers SSIM). Exposure calibration is the main target for `v1.2`.
+  - **10-step occasional misses & ceiling**: 10-step distillation still trails full 50-step `CFG 3.0 + SLG-22` on hard hand-prop interactions and intricate geometry (note the detached umbrella handle in Row 2 on `v1.1` 10-step). At 6 steps, small secondary signage text can also soften slightly. Re-roll 1–2 seeds or switch to 50-step Base for critical finals.
+
+<p align="center">
+  <img src="figures/fig_v11_metrics.png" alt="MOSS-Image-Base Turbo v1 to v1.1 Benchmark Summary" width="100%">
+</p>
+
+<p align="center">
+  <img src="figures/fig_v11_compare.jpg" alt="Same-Seed Visual Comparison: Base 50-Step vs v1, v1.1, and v1.1-Fast" width="100%">
+</p>
+
+<p align="center">
+  <img src="figures/fig_v11_crops_1to1.jpg" alt="1:1 Native Pixel Crops: Face Detail, Shadows, and Typography" width="100%">
+</p>
+
+**Recommended Vanilla ComfyUI `ManualSigmas` (`tail-dense p=1.4`, zero custom nodes)**:
+- **10 steps (`v1.1`)**: `1.0, 0.969227, 0.931772, 0.885356, 0.827131, 0.75318, 0.657021, 0.531609, 0.369718, 0.172414, 0.0`
+- **8 steps (`v1.1-Fast` Daily)**: `1.0, 0.96038, 0.909586, 0.843099, 0.75318, 0.628728, 0.456853, 0.222039, 0.0`
+- **6 steps (`v1.1-Fast` Draft)**: `1.0, 0.945122, 0.867503, 0.75318, 0.577957, 0.305891, 0.0`
 
 ---
 
