@@ -90,7 +90,7 @@ Drag and drop into ComfyUI (or POST the `.api.json` directly):
 - `Scheduler`: **`simple`**
 - `ModelSamplingAuraFlow shift`: **`5.0`**
 
-> **Do NOT enable on Turbo v1**: (1) Do not attach `SkipLayerGuidance` (SLG-22); (2) Do not raise CFG to 3.0; (3) Do not stack `AB2` or `tcfg` zero-training samplers (plain `euler` is cleaner and avoids `+3.1..+3.9` lightness overshoot); (4) Do not mix `MOSS-Image-SFT` LoRAs: only stack `MOSS-Image-Base` LoRAs.
+> **Do NOT enable on Turbo v1 / v1.1**: (1) Remove `SkipLayerGuidanceDiTSimple` (SLG-22): at `CFG 1.0` it only perturbs the uncond pass and is effectively a no-op because teacher CFG + SLG is already baked into the weights; (2) Do not raise CFG to 3.0; (3) Do not stack `AB2` or `tcfg` zero-training samplers (plain `euler` is cleaner and avoids `+3.1..+3.9` lightness overshoot); (4) Do not mix `MOSS-Image-SFT` LoRAs: only stack `MOSS-Image-Base` LoRAs.
 
 For coding agents, MCP callers, and headless Python scripts, see **[`AGENTS_QUICKSTART.md`](AGENTS_QUICKSTART.md)** and **[`llms.txt`](llms.txt)**.
 

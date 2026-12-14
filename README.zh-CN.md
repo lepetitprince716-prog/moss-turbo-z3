@@ -88,7 +88,7 @@
 - **Sampler / Scheduler**：**`euler`** / **`simple`**
 - **ModelSamplingAuraFlow `shift`**：**`5.0`**
 
-> **别做这 4 件事**：(1) 别挂 `SkipLayerGuidance`（SLG-22）；(2) 别把 CFG 拉到 `3.0`；(3) 别叠 `AB2` / `tcfg` 等零训练采样加速节点（Turbo v1 上原生 `euler` 最干净，开 AB2 会导致 `+3.1..+3.9` 亮度过冲）；(4) 别混挂 `MOSS-Image-SFT` 训练的旧 LoRA，只叠基于 `MOSS-Image-Base` 训练的画风或角色 LoRA。
+> **别做这 4 件事**：(1) 移除 `SkipLayerGuidanceDiTSimple`（SLG-22）节点（`CFG 1.0` 下不跑 uncond 分支，开不开几乎没区别，教师的 CFG+SLG 已直接蒸馏进权重）；(2) 别把 CFG 拉到 `3.0`；(3) 别叠 `AB2` / `tcfg` 等零训练采样加速节点（原生 `euler` 最干净，开 AB2 会导致 `+3.1..+3.9` 亮度过冲）；(4) 别混挂 `MOSS-Image-SFT` 训练的旧 LoRA，只叠基于 `MOSS-Image-Base` 训练的画风或角色 LoRA。
 
 AI Agent / 自动化脚本接入请直接阅读 **[`AGENTS_QUICKSTART.md`](AGENTS_QUICKSTART.md)** 与 **[`llms.txt`](llms.txt)**。
 
