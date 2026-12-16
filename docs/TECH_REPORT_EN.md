@@ -194,7 +194,7 @@ Two results stand out here. First, `w4a8_slim` wins on both latency and memory: 
 
 ## 5. Multi-GPU Benchmarks and Quantitative Quality Evaluation
 
-All latency runs report the 3-run median (and IQR) after 1 warmup run, splitting ComfyUI WebSocket node execution into text encoding (`CLIPTextEncode`), diffusion (`SamplerCustomAdvanced`), and decode (`VAEDecode`), alongside both cold-prompt E2E and cached-TE warm E2E timings plus 5 Hz `nvidia-smi` peak VRAM.
+All latency runs report the 3-run median (and IQR) after 1 warmup run (2 cold/cached runs for the RTX 4060 Ti BF16 baseline), splitting ComfyUI WebSocket node execution into text encoding (`CLIPTextEncode`), diffusion (`SamplerCustomAdvanced`), and decode (`VAEDecode`), alongside both cold-prompt E2E and cached-TE warm E2E timings plus 5 Hz `nvidia-smi` peak VRAM.
 
 ### 5.1 Stage-Split Latency, Multi-Resolution Scaling, and VRAM Across Two Desktop GPUs
 
@@ -276,7 +276,7 @@ To evaluate Turbo v1 fairly against existing public MOSS-Image-Base few-step LoR
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | **Base 50-step INT8** (Ref) | 100 / Euler CFG 3 | 16.61 s | 1.0000 | 1.0000 | 0.1958 | 1.000 / 1.000 | 1.0000 | 0.2442 (100.0%) |
 | **Turbo v1 INT8 10-st (Ours)** | 10 / Euler CFG 1 | 2.03 s | 0.7783 | 0.9414 | 0.2017 | **0.985 / 0.791** | **0.3133 (#1)** | 0.1843 (75.5%) |
-| **Turbo v1 INT8 8-st (Ours)** | 8 / Euler CFG 1 | 1.71 s | 0.7838 | **0.9465 (#1)** | **0.2050 (#1)** | **1.014 / 0.731** | - | - |
+| **Turbo v1 INT8 8-st (Ours)** | 8 / Euler CFG 1 | 1.71 s | 0.7838 | **0.9465 (#1)** | 0.2050 | **1.014 / 0.731** | - | - |
 | **Turbo v1 + W4A8 TE (Ours)** | 10 / Euler CFG 1 | 1.70 s (`2.35 s` uncached) | 0.7826 | 0.9454 | 0.2007 | **0.993 / 0.781** | - | - |
 | HaDeS v2 (Community LoRA) | 8 / Euler CFG 1 | 1.40 s | **0.7953** | 0.9424 | 0.2011 | 0.988 / 0.822 | 0.2771 | 0.2065 (84.5%) |
 | lvladikov 4-step (Community LoRA) | 4 / Custom Sigmas | 0.72 s | 0.7276 | 0.9201 | 0.2079 | 1.340 / 1.628 | 0.1988 | 0.1126 (46.1%) |

@@ -17,7 +17,6 @@
     "vae": "flux2-vae_small.safetensors",
     "custom_nodes_used": []
   },
-  "spark_gb10_note": "Skipped NVIDIA GB10 BF16 benchmark because NVIDIA GB10 was actively running a training job (96% GPU utilization, python process 13417 MiB) at inspection time; per fleet non-preemption policy.",
   "configs": {
     "base50_int8": {
       "name": "rtx4060ti/base50_int8",
