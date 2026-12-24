@@ -9,7 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="https://huggingface.co/kefallrain/moss-turbo-z3"><img src="https://img.shields.io/badge/dynamic/json?url=https://huggingface.co/api/models/kefallrain/moss-turbo-z3&query=$.downloads&label=HF%20Downloads%20(30d)&color=FFD21E&logo=huggingface&logoColor=black" alt="Hugging Face 30d Downloads"></a>
+  <a href="https://huggingface.co/kefallrain/moss-turbo-z3"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fkefallrain%2Fmoss-turbo-z3%3Fexpand%3DdownloadsAllTime&query=%24.downloadsAllTime&label=HF%20Base%20Turbo&logo=huggingface&logoColor=black&color=FFD21E" alt="HF Base Turbo"></a>
+  <a href="https://huggingface.co/kefallrain/moss-sft-turbo-v1"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fkefallrain%2Fmoss-sft-turbo-v1%3Fexpand%3DdownloadsAllTime&query=%24.downloadsAllTime&label=HF%20SFT%20Turbo&logo=huggingface&logoColor=black&color=FFD21E" alt="HF SFT Turbo"></a>
+  <a href="https://huggingface.co/kefallrain/comfyui-moss-accel"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fkefallrain%2Fcomfyui-moss-accel%3Fexpand%3DdownloadsAllTime&query=%24.downloadsAllTime&label=HF%20Accel%20Suite&logo=huggingface&logoColor=black&color=FFD21E" alt="HF Accel Suite"></a>
+  <a href="https://huggingface.co/kefallrain/comfyui-moss-sr"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fkefallrain%2Fcomfyui-moss-sr%3Fexpand%3DdownloadsAllTime&query=%24.downloadsAllTime&label=HF%20LatentSR&logo=huggingface&logoColor=black&color=FFD21E" alt="HF LatentSR"></a>
+  <a href="https://huggingface.co/collections/kefallrain/moss-and-fast-image-gen-suite-6b1e1b23429ea80612c70a82"><img src="https://img.shields.io/badge/HF%20Collection-MOSS%20Suite-FFD21E?logo=huggingface&logoColor=black" alt="MOSS HF Collection"></a>
   <a href="https://github.com/lepetitprince716-prog/moss-turbo-z3/releases"><img src="https://img.shields.io/github/v/release/lepetitprince716-prog/moss-turbo-z3?color=green" alt="Latest Release"></a>
   <a href="https://github.com/lepetitprince716-prog/moss-turbo-z3/actions/workflows/ci.yml"><img src="https://github.com/lepetitprince716-prog/moss-turbo-z3/actions/workflows/ci.yml/badge.svg" alt="Unit Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/lepetitprince716-prog/moss-turbo-z3?color=blue" alt="License: Apache-2.0"></a>
