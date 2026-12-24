@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MOSS-Image-Base Turbo v1 · 10-step distillation</title>
-<meta name="description" content="MOSS-Image-Base Turbo v1 renders a 1024×1024 image in 2.44 s instead of 49.28 s on an RTX 5080 16GB, with INT8 weights and support for MOSS-Image-Base LoRAs.">
+<title>MOSS-Image-Base Turbo: 10 steps instead of 50</title>
+<meta name="description" content="MOSS-Image-Base Turbo renders a 1024×1024 image in 2.89 s instead of 49.28 s on an RTX 5080 16GB, with INT8 weights and support for MOSS-Image-Base LoRAs.">
 <meta name="theme-color" content="#090E0C">
 <link rel="stylesheet" href="assets/styles.css">
 <script src="assets/data.js" defer></script>
@@ -14,21 +14,21 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap"><a class="wordmark" href="#hero">MOSS-Image-Base Turbo v1</a><nav aria-label="Sections"><a href="#compare">Compare</a><a href="#speed">Speed</a><a href="#run">Run it</a><a href="#quickstart">Quickstart</a><a href="#tables">Benchmarks</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="wordmark" href="#hero">MOSS-Image-Base Turbo</a><nav aria-label="Sections"><a href="#compare">Compare</a><a href="#speed">Speed</a><a href="#run">4060 Ti</a><a href="#quickstart">Quickstart</a><a href="#tables">Benchmarks</a></nav></div></header>
 <main id="main">
 <section id="hero" class="hero wrap">
-<p class="kicker"><span class="dot" aria-hidden="true"></span>MOSS · 10-STEP DISTILLATION &amp; H256 INT8 · APACHE-2.0</p>
-<h1>MOSS-Image-Base <em>Turbo v1</em></h1>
-<p class="lede">Ten diffusion passes instead of a hundred. A 1024×1024 image that took 49.28 s now takes 2.44 s on one RTX 5080, and your MOSS-Image-Base LoRAs keep working.</p>
-<div class="race" id="race" role="group" aria-label="Render race on RTX 5080 16GB: Base 50-step finishes in 49.28 s, Turbo v1 in 2.44 s">
+<p class="kicker"><span class="dot" aria-hidden="true"></span>MOSS · 10 STEPS · INT8 · APACHE-2.0</p>
+<h1>MOSS-Image-Base <em>Turbo</em></h1>
+<p class="lede">Ten diffusion passes instead of a hundred. A 1024×1024 image that took 49.28 s now takes 2.89 s on one RTX 5080, and your MOSS-Image-Base LoRAs keep working. The pictures and times on this page are from v1. The quickstart installs v1.1, which samples at the same speed.</p>
+<div class="race" id="race" role="group" aria-label="Render race on RTX 5080 16GB: Base 50-step finishes in 49.28 s, Turbo v1 in 2.89 s">
 <div class="lane" data-lane="base"><div class="lane-head"><div><div class="lane-name">Base 50-step</div><div class="lane-cfg">BF16 · 100 forward passes</div></div><div class="lane-read"><span class="lane-pass">100 of 100 passes</span><span class="lane-clock">49.28 s</span></div></div><div class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
-<div class="lane" data-lane="turbo"><div class="lane-head"><div><div class="lane-name">Turbo v1</div><div class="lane-cfg">INT8 + W4A8 text encoder · 10 forward passes</div></div><div class="lane-read"><span class="lane-pass">10 of 10 passes</span><span class="lane-clock">2.44 s</span></div></div><div class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+<div class="lane" data-lane="turbo"><div class="lane-head"><div><div class="lane-name">Turbo v1</div><div class="lane-cfg">INT8 · 10 forward passes</div></div><div class="lane-read"><span class="lane-pass">10 of 10 passes</span><span class="lane-clock">2.89 s</span></div></div><div class="cells" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
 <div class="race-foot"><button class="btn" id="replay" type="button">Replay</button><span class="race-note">Real time · RTX 5080 16GB · 1024×1024 · new prompt</span></div>
 </div>
 <ul class="metrics">
-<li><span class="num">20.2×</span><span class="lbl">faster: 49.28 s to 2.44 s per 1024×1024 image</span></li>
+<li><span class="num">17.0×</span><span class="lbl">faster: 49.28 s to 2.89 s per 1024×1024 image</span></li>
 <li><span class="num">1.99 s</span><span class="lbl">when the prompt is already encoded</span></li>
-<li><span class="num">−2.99 GiB</span><span class="lbl">peak VRAM with the W4A8 text encoder, 15.08 to 12.09 GiB</span></li>
+<li><span class="num">−2.99 GiB</span><span class="lbl">peak VRAM with a slim W4A8 text encoder, 15.08 to 12.09 GiB</span></li>
 <li><span class="num">0.877%</span><span class="lbl">mean INT8 weight error after a 256-point Hadamard rotation</span></li>
 <li><span class="num">1.97 s</span><span class="lbl">with a style and a character LoRA stacked, prompt cached; 1.99 s without</span></li>
 </ul>
@@ -36,7 +36,7 @@
 
 <section id="compare" class="wrap">
 <h2>Six hard prompts, side by side</h2>
-<p class="sub">Base 50-step takes 18.2 s per image on an RTX 5080 16GB; Turbo v1 takes 3.0 s at 10 steps. Same prompt, same seed.</p>
+<p class="sub">Base 50-step takes 18.2 s per image on an RTX 5080 16GB; Turbo v1 takes 2.9 s at 10 steps. Same prompt, same seed.</p>
 <div class="pairs" id="pairTabs" role="tablist" aria-label="Showcase prompts"><button type="button" role="tab" id="tab-rain" aria-controls="cmp" aria-selected="true" tabindex="0"><img src="assets/img/pair1-thumb.webp" alt="" width="52" height="52"><span class="t">Dual-character rain clash</span><span class="k">Base model, no LoRA</span></button><button type="button" role="tab" id="tab-viaduct" aria-controls="cmp" aria-selected="false" tabindex="-1"><img src="assets/img/pair2-thumb.webp" alt="" width="52" height="52"><span class="t">Tactical viaduct</span><span class="k">Unseen style LoRA</span></button><button type="button" role="tab" id="tab-alpine" aria-controls="cmp" aria-selected="false" tabindex="-1"><img src="assets/img/pair3-thumb.webp" alt="" width="52" height="52"><span class="t">Alpine painterly</span><span class="k">Unseen style LoRA</span></button><button type="button" role="tab" id="tab-leap" aria-controls="cmp" aria-selected="false" tabindex="-1"><img src="assets/img/pair4-thumb.webp" alt="" width="52" height="52"><span class="t">Extreme foreshortening &amp; hands</span><span class="k">Base model, no LoRA</span></button><button type="button" role="tab" id="tab-gothic" aria-controls="cmp" aria-selected="false" tabindex="-1"><img src="assets/img/pair5-thumb.webp" alt="" width="52" height="52"><span class="t">Gothic chiaroscuro</span><span class="k">Unseen style LoRA</span></button><button type="button" role="tab" id="tab-stack" aria-controls="cmp" aria-selected="false" tabindex="-1"><img src="assets/img/pair6-thumb.webp" alt="" width="52" height="52"><span class="t">Dual-LoRA stack</span><span class="k">Unseen character + style LoRA</span></button></div>
 <figure class="cmp-box" id="cmp" role="tabpanel" aria-labelledby="tab-rain" style="margin:0 auto">
 <div class="cmp-stage">
@@ -45,7 +45,7 @@
 <canvas class="cmp-fx" hidden></canvas>
 <canvas class="loupe" hidden></canvas>
 <span class="cmp-label l">Base 50-step · 18.2 s</span>
-<span class="cmp-label r">Turbo v1 · 10 steps INT8 · 3.0 s</span>
+<span class="cmp-label r">Turbo v1 · 10 steps INT8 · 2.9 s</span>
 <div class="cmp-handle" role="slider" tabindex="0" aria-label="Image comparison divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% Base 50-step, 50% Turbo v1"><span class="grip"><svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
 </div>
 <figcaption class="cmp-cap"><span><span id="cmpKind">Base model, no LoRA</span> · <span id="cmpRes">1248×832</span> · render times are 1024×1024 medians</span><button class="btn soft" id="loupeBtn" type="button" aria-pressed="false">2× loupe</button></figcaption>
@@ -53,11 +53,11 @@
 </section>
 
 <section id="speed" class="wrap">
-<h2>Four changes take a 1024×1024 render from 49.28 s to 2.44 s</h2>
-<p class="sub">Cold-prompt time on an RTX 5080 16GB as each change lands. Distillation replaces the zero-training schedule; with the prompt already encoded, 8 steps finish in 1.68 s.</p>
-<div class="chart" data-chart="waterfall" data-h="500" data-label="Waterfall: Base 50-step BF16 49.28 s, INT8 weights 18.22 s, zero-training schedule 5.29 s, Turbo v1 2.97 s, slim text encoder 2.44 s; repeat prompt at 8 steps 1.68 s"></div>
-<h3>Distillation moves the speed frontier from 4.66 s to 2.44 s</h3>
-<p class="sub">Same 24 prompts, scored against Base 50-step. Turbo v1 renders in 2.44 to 2.97 s, against 4.66 s for the fastest zero-training schedule; prompt alignment holds while similarity to the 50-step image drops.</p>
+<h2>Four changes take a 1024×1024 render from 49.28 s to 2.35 s</h2>
+<p class="sub">Cold-prompt time on an RTX 5080 16GB as each change lands. Distillation replaces the zero-training schedule. The last step swaps in a slim W4A8 text encoder, which the quickstart does not use. With the prompt already encoded, 8 steps finish in 1.68 s.</p>
+<div class="chart" data-chart="waterfall" data-h="500" data-label="Waterfall: Base 50-step BF16 49.28 s, INT8 weights 18.15 s, zero-training schedule 5.29 s, Turbo v1 2.89 s, slim text encoder 2.35 s; repeat prompt at 8 steps 1.68 s"></div>
+<h3>Distillation moves the speed frontier from 4.66 s to 2.35 s</h3>
+<p class="sub">Same 24 prompts, scored against Base 50-step. Turbo v1 renders in 2.35 to 2.89 s, against 4.66 s for the fastest zero-training schedule; prompt alignment holds while similarity to the 50-step image drops.</p>
 <div class="chart" data-chart="pareto" data-h="500" data-label="Latency against similarity to Base 50-step for seven sampler setups"></div>
 <div class="grid2">
 <div><h3>Each pipeline choice won its head-to-head</h3><div class="chart" data-chart="ablation" data-h="420" data-label="Text encoder, LoRA loader and torch.compile comparisons"></div></div>
@@ -66,26 +66,10 @@
 </section>
 
 <section id="run" class="wrap">
-<h2>INT8 for 8–16 GB cards, BF16 for 24 GB and up</h2>
-<div class="picker">
-<fieldset><legend>GPU</legend><div class="seg">
-<label><input type="radio" name="gpu" value="r5" checked><span>RTX 5080 16GB</span></label>
-<label><input type="radio" name="gpu" value="r4"><span>RTX 4060 Ti 16GB</span></label>
-<label><input type="radio" name="gpu" value="mid"><span>Other 8–16 GB GPU</span></label>
-<label><input type="radio" name="gpu" value="big"><span>24 GB+ or unified memory</span></label>
-</div></fieldset>
-<fieldset><legend>Weight file</legend><div class="seg">
-<label><input type="radio" name="file" value="int8" checked><span>INT8 · 5.04 GiB</span></label>
-<label><input type="radio" name="file" value="bf16"><span>BF16 · 9.47 GiB</span></label>
-<label><input type="radio" name="file" value="fused"><span>Fused-QKV LoRA · 1.48 GiB</span></label>
-<label><input type="radio" name="file" value="split"><span>Split-QKV LoRA · 1.11 GiB</span></label>
-</div></fieldset>
-<div class="pick-out" id="pickOut" aria-live="polite"></div>
-</div>
-<h3>On an RTX 4060 Ti, 48.13 s becomes 7.54 s</h3>
+<h2>On an RTX 4060 Ti, 48.13 s becomes 7.54 s</h2>
 <p class="sub">Cold-prompt renders at 1024×1024, split into text encoding, diffusion and decode. Turbo v1 runs 10 diffusion passes where Base 50-step runs 100.</p>
 <div class="chart" data-chart="gpuStages" data-h="460" data-label="Stage split of render time on RTX 4060 Ti 16GB and RTX 5080 16GB"></div>
-<h3>The W4A8 text encoder frees 2.99 GiB of VRAM</h3>
+<h3>A slim W4A8 text encoder frees 2.99 GiB of VRAM</h3>
 <div class="chart" data-chart="gpuVram" data-h="260" data-label="Peak VRAM at 1024×1024"></div>
 </section>
 
@@ -97,86 +81,82 @@
 <button type="button" role="tab" id="qt-ai" aria-controls="qp-ai" aria-selected="false" tabindex="-1">AI agent</button>
 </div>
 <div id="qp-zh" role="tabpanel" aria-labelledby="qt-zh" lang="zh-CN" hidden><ol class="steps">
-<li><div><h4>按显存下载一个权重文件</h4><ul><li>8–16 GB 显卡：<code>moss_base_turbo_v1_int8_convrot.safetensors</code>（5.04 GiB），放进 <code>ComfyUI/models/diffusion_models/</code></li><li>24 GB 以上显卡或统一内存：<code>moss_base_turbo_v1_bf16_stochastic.safetensors</code>（9.47 GiB），同一个文件夹</li><li>已经在用其他 MOSS-Image-Base 融合底模：<code>moss_base_turbo_v1_comfy_fused_qkv.safetensors</code>（1.48 GiB），放进 <code>ComfyUI/models/loras/</code></li></ul><p>另外需要文本编码器 <code>qwen3.5_9b_bf16.safetensors</code>，放进 <code>ComfyUI/models/text_encoders/</code>；想省 2.99 GiB 显存、新提示词再快 17.7%，换成 <code>qwen3.5_9b_w4a8_slim.safetensors</code>，配合 <a href="https://github.com/lepetitprince716-prog/comfyui-moss-accel">comfyui-moss-accel</a> 插件的 <code>MOSSSlimCLIPLoader</code>。VAE 用 <code>flux2-vae_small.safetensors</code>，放进 <code>ComfyUI/models/vae/</code>。</p><div class="code"><pre><code>hf download kefallrain/moss-turbo-z3 moss_base_turbo_v1_int8_convrot.safetensors \
+<li><div><h4>下载文件</h4><ul><li>v1.1（10 步）：从 <a href="https://huggingface.co/kefallrain/moss-turbo-z3">Hugging Face</a> 下载 <code>moss_base_turbo_v1.1_int8_convrot.safetensors</code>，放进 <code>ComfyUI/models/diffusion_models/</code></li><li>文本编码器：<a href="https://huggingface.co/Comfy-Org/MOSS-Image/tree/main/text_encoders"><code>qwen3.5_9b_bf16.safetensors</code></a>，放进 <code>ComfyUI/models/text_encoders/</code></li><li>VAE：<a href="https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/vae/flux2-vae_small.safetensors"><code>flux2-vae_small.safetensors</code></a>，放进 <code>ComfyUI/models/vae/</code></li></ul><p>想用 8 步或 6 步，或者想把 Turbo 当 LoRA 挂，文件见 <a href="https://github.com/lepetitprince716-prog/moss-turbo-z3/blob/main/README.zh-CN.md#快速上手">README</a>。</p><div class="code"><pre><code>hf download kefallrain/moss-turbo-z3 moss_base_turbo_v1.1_int8_convrot.safetensors \
   --local-dir ComfyUI/models/diffusion_models/</code></pre><button type="button" class="copy" data-copy="code" data-done="已复制" data-fail="复制失败">复制</button></div></div></li>
-<li><div><h4>把工作流拖进 ComfyUI</h4><p>直接出图用 <code>workflows/moss_base_turbo_10nfe.json</code>；要挂画风或角色 LoRA，用 <code>workflows/moss_base_turbo_lora_10nfe.json</code>。ComfyUI 0.46 起，原生 <code>LoraLoaderModelOnly</code> 叠两个 LoRA 也不增加耗时。</p></div></li>
-<li><div><h4>核对参数，点 Queue</h4><div class="code"><pre><code>steps      10（草图用 8）
-cfg        1.0
-sampler    euler
-scheduler  simple
-shift      5.0（ModelSamplingAuraFlow）</code></pre><button type="button" class="copy" data-copy="code" data-done="已复制" data-fail="复制失败">复制</button></div><ul><li>不要接 <code>SkipLayerGuidance</code>，那是给 50 步原模用的</li><li>CFG 保持 1.0，调高会过饱和、过曝</li><li>不要叠 AB2 或 tcfg 加速节点，Turbo v1 上原生 euler 最稳</li><li>只挂基于 MOSS-Image-Base 训练的 LoRA，不要用 MOSS-Image-SFT 的 LoRA</li></ul></div></li>
+<li><div><h4>把工作流拖进 ComfyUI</h4><p>从 <a href="https://github.com/lepetitprince716-prog/moss-turbo-z3/tree/main/workflows">workflows 文件夹</a>下载 <code>moss_base_turbo_v1.1_10nfe_vanilla.json</code>，不需要自定义节点。要挂画风或角色 LoRA，在 <code>ModelSamplingAuraFlow</code> 前面加一个 <code>LoraLoaderModelOnly</code>，需要 ComfyUI 0.46 或更新版本。</p></div></li>
+<li><div><h4>点运行</h4><p>工作流里已经填好下面的参数：</p><div class="code"><pre><code>cfg      1.0
+sampler  euler
+shift    5.0（ModelSamplingAuraFlow）
+sigmas   1.0, 0.969227, 0.931772, 0.885356, 0.827131, 0.75318, 0.657021, 0.531609, 0.369718, 0.172414, 0.0</code></pre><button type="button" class="copy" data-copy="code" data-done="已复制" data-fail="复制失败">复制</button></div><ul><li>不要接 <code>SkipLayerGuidanceDiTSimple</code>，不要调高 CFG，不要用 AB2 或 tcfg 采样器</li><li>只挂基于 MOSS-Image-Base 训练的 LoRA，MOSS-Image-SFT 的 LoRA 不能用</li></ul></div></li>
 </ol></div>
 <div id="qp-en" role="tabpanel" aria-labelledby="qt-en"><ol class="steps">
-<li><div><h4>Download one weight file for your VRAM</h4><ul><li>8–16 GB GPUs: <code>moss_base_turbo_v1_int8_convrot.safetensors</code> (5.04 GiB) into <code>ComfyUI/models/diffusion_models/</code></li><li>24 GB+ GPUs or unified memory: <code>moss_base_turbo_v1_bf16_stochastic.safetensors</code> (9.47 GiB), same folder</li><li>Already using another MOSS-Image-Base merge: <code>moss_base_turbo_v1_comfy_fused_qkv.safetensors</code> (1.48 GiB) into <code>ComfyUI/models/loras/</code></li></ul><p>You also need the <code>qwen3.5_9b_bf16.safetensors</code> text encoder in <code>ComfyUI/models/text_encoders/</code>, or <code>qwen3.5_9b_w4a8_slim.safetensors</code> through <code>MOSSSlimCLIPLoader</code> from <a href="https://github.com/lepetitprince716-prog/comfyui-moss-accel">comfyui-moss-accel</a> to save 2.99 GiB of VRAM and 17.7% on new prompts. The VAE is <code>flux2-vae_small.safetensors</code> in <code>ComfyUI/models/vae/</code>.</p><div class="code"><pre><code>hf download kefallrain/moss-turbo-z3 moss_base_turbo_v1_int8_convrot.safetensors \
+<li><div><h4>Download the files</h4><ul><li>v1.1, 10 steps: <code>moss_base_turbo_v1.1_int8_convrot.safetensors</code> from <a href="https://huggingface.co/kefallrain/moss-turbo-z3">Hugging Face</a> into <code>ComfyUI/models/diffusion_models/</code></li><li>Text encoder: <a href="https://huggingface.co/Comfy-Org/MOSS-Image/tree/main/text_encoders"><code>qwen3.5_9b_bf16.safetensors</code></a> into <code>ComfyUI/models/text_encoders/</code></li><li>VAE: <a href="https://huggingface.co/Comfy-Org/MOSS-Image/resolve/main/vae/flux2-vae_small.safetensors"><code>flux2-vae_small.safetensors</code></a> into <code>ComfyUI/models/vae/</code></li></ul><p>For 8 or 6 steps, or to load Turbo as a LoRA, see the files in the <a href="https://github.com/lepetitprince716-prog/moss-turbo-z3/blob/main/README.md#quickstart">README</a>.</p><div class="code"><pre><code>hf download kefallrain/moss-turbo-z3 moss_base_turbo_v1.1_int8_convrot.safetensors \
   --local-dir ComfyUI/models/diffusion_models/</code></pre><button type="button" class="copy" data-copy="code">Copy</button></div></div></li>
-<li><div><h4>Drag a workflow into ComfyUI</h4><p>Plain generation: <code>workflows/moss_base_turbo_10nfe.json</code>. With a style or character LoRA: <code>workflows/moss_base_turbo_lora_10nfe.json</code>. On ComfyUI 0.46 or later, the built-in <code>LoraLoaderModelOnly</code> stacks two LoRAs with no added time.</p></div></li>
-<li><div><h4>Check the settings and press Queue</h4><div class="code"><pre><code>steps      10 (8 for drafts)
-cfg        1.0
-sampler    euler
-scheduler  simple
-shift      5.0 (ModelSamplingAuraFlow)</code></pre><button type="button" class="copy" data-copy="code">Copy</button></div><ul><li>Leave out <code>SkipLayerGuidance</code>; it belongs to the 50-step base model</li><li>Keep CFG at 1.0; higher values oversaturate and overexpose</li><li>Skip AB2 and tcfg nodes; plain euler is the steadiest sampler on Turbo v1</li><li>Use LoRAs trained on MOSS-Image-Base only, not MOSS-Image-SFT LoRAs</li></ul></div></li>
+<li><div><h4>Drag a workflow into ComfyUI</h4><p>Get <code>moss_base_turbo_v1.1_10nfe_vanilla.json</code> from the <a href="https://github.com/lepetitprince716-prog/moss-turbo-z3/tree/main/workflows">workflows folder</a>. It needs no custom nodes. To add a style or character LoRA, put a <code>LoraLoaderModelOnly</code> node before <code>ModelSamplingAuraFlow</code>; this needs ComfyUI 0.46 or later.</p></div></li>
+<li><div><h4>Press Run</h4><p>The workflow already has these settings:</p><div class="code"><pre><code>cfg      1.0
+sampler  euler
+shift    5.0 (ModelSamplingAuraFlow)
+sigmas   1.0, 0.969227, 0.931772, 0.885356, 0.827131, 0.75318, 0.657021, 0.531609, 0.369718, 0.172414, 0.0</code></pre><button type="button" class="copy" data-copy="code">Copy</button></div><ul><li>Leave out <code>SkipLayerGuidanceDiTSimple</code>, higher CFG and the AB2 or tcfg samplers</li><li>Use LoRAs trained on MOSS-Image-Base only, not MOSS-Image-SFT LoRAs</li></ul></div></li>
 </ol></div>
 <div id="qp-ai" role="tabpanel" aria-labelledby="qt-ai" hidden><ol class="steps">
-<li><div><h4>Download and verify</h4><div class="code"><pre><code>hf download kefallrain/moss-turbo-z3 moss_base_turbo_v1_int8_convrot.safetensors \
-  --local-dir ComfyUI/models/diffusion_models/
-echo &quot;534dd15d2cc356c331c56116dea389ab4951be55f0fc30e67267de2e39b0c975  ComfyUI/models/diffusion_models/moss_base_turbo_v1_int8_convrot.safetensors&quot; | shasum -a 256 -c -</code></pre><button type="button" class="copy" data-copy="code">Copy</button></div></div></li>
-<li><div><h4>Hold these settings fixed</h4><ul><li><code>unet_name</code>: <code>moss_base_turbo_v1_int8_convrot.safetensors</code>, or <code>moss_base_turbo_v1_bf16_stochastic.safetensors</code> on 24 GB+ GPUs</li><li><code>clip_name</code>: <code>qwen3.5_9b_w4a8_slim.safetensors</code> through <code>MOSSSlimCLIPLoader</code> (2.44 s, 12.09 GiB on RTX 5080 16GB), or <code>qwen3.5_9b_bf16.safetensors</code> through <code>CLIPLoader(type="moss_image")</code></li><li><code>vae_name</code>: <code>flux2-vae_small.safetensors</code></li><li><code>steps</code> 10, or 8 for drafts, never above 12; <code>cfg</code> 1.0 (the negative prompt is unused); <code>euler</code> with <code>simple</code>; <code>ModelSamplingAuraFlow(shift=5.0)</code></li><li>Omit <code>SkipLayerGuidanceDiTSimple</code>, <code>MOSSRestartedAB2Sampler</code> and <code>tcfg</code> nodes. <code>torch.compile</code> works on the BF16 file only.</li><li>LoRAs: on ComfyUI 0.46 or later, chain <code>LoraLoaderModelOnly</code> after <code>UNETLoader</code>; on older versions use <code>MOSSQuantLoRADelivery(mode="packed_bf16")</code>. MOSS-Image-Base LoRAs only.</li></ul></div></li>
-<li><div><h4>Call ComfyUI headless</h4><p>Standard library only. Returns the wall-clock seconds and writes the image to <code>out_path</code>.</p><div class="code"><pre><code>import json, time, urllib.parse, urllib.request
+<li><div><h4>Download</h4><div class="code"><pre><code>hf download kefallrain/moss-turbo-z3 moss_base_turbo_v1.1_int8_convrot.safetensors \
+  --local-dir ComfyUI/models/diffusion_models/</code></pre><button type="button" class="copy" data-copy="code">Copy</button></div><p>The text encoder and VAE are in the English tab. All files, including those for 8 and 6 steps, are in <a href="https://github.com/lepetitprince716-prog/moss-turbo-z3/blob/main/AGENTS_QUICKSTART.md">AGENTS_QUICKSTART.md</a>.</p></div></li>
+<li><div><h4>Call ComfyUI from Python</h4><p>Standard library only. <code>steps=10</code> runs v1.1, <code>8</code> and <code>6</code> run v1.1-Fast. It writes the image to <code>out_path</code> and returns the seconds it took.</p><div class="code"><pre><code>import json, time, urllib.parse, urllib.request
 from pathlib import Path
 
-def generate_moss_turbo(
-    prompt: str,
-    *,
-    comfy_url: str = &quot;http://127.0.0.1:8188&quot;,
-    width: int = 1024,
-    height: int = 1024,
-    steps: int = 10,
-    seed: int = 42,
-    loras: list[tuple[str, float]] = (),
-    use_w4a8_slim_te: bool = False,
-    out_path: str = &quot;out.png&quot;,
-) -&gt; float:
-    g = {
-        &quot;1&quot;: {&quot;class_type&quot;: &quot;UNETLoader&quot;, &quot;inputs&quot;: {
-            &quot;unet_name&quot;: &quot;moss_base_turbo_v1_int8_convrot.safetensors&quot;, &quot;weight_dtype&quot;: &quot;default&quot;}},
-        &quot;5&quot;: ({&quot;class_type&quot;: &quot;MOSSSlimCLIPLoader&quot;, &quot;inputs&quot;: {
-                &quot;clip_name&quot;: &quot;qwen3.5_9b_w4a8_slim.safetensors&quot;, &quot;type&quot;: &quot;moss_image&quot;, &quot;device&quot;: &quot;default&quot;}}
-              if use_w4a8_slim_te else
-              {&quot;class_type&quot;: &quot;CLIPLoader&quot;, &quot;inputs&quot;: {
-                &quot;clip_name&quot;: &quot;qwen3.5_9b_bf16.safetensors&quot;, &quot;type&quot;: &quot;moss_image&quot;, &quot;device&quot;: &quot;default&quot;}}),
-        &quot;6&quot;: {&quot;class_type&quot;: &quot;VAELoader&quot;, &quot;inputs&quot;: {&quot;vae_name&quot;: &quot;flux2-vae_small.safetensors&quot;}},
-        &quot;7&quot;: {&quot;class_type&quot;: &quot;CLIPTextEncode&quot;, &quot;inputs&quot;: {&quot;text&quot;: prompt, &quot;clip&quot;: [&quot;5&quot;, 0]}},
-        &quot;8&quot;: {&quot;class_type&quot;: &quot;CLIPTextEncode&quot;, &quot;inputs&quot;: {&quot;text&quot;: &quot;&quot;, &quot;clip&quot;: [&quot;5&quot;, 0]}},
-        &quot;9&quot;: {&quot;class_type&quot;: &quot;EmptyFlux2LatentImage&quot;, &quot;inputs&quot;: {&quot;width&quot;: width, &quot;height&quot;: height, &quot;batch_size&quot;: 1}},
-        &quot;12&quot;: {&quot;class_type&quot;: &quot;RandomNoise&quot;, &quot;inputs&quot;: {&quot;noise_seed&quot;: int(seed)}},
-    }
-    model_ref = [&quot;1&quot;, 0]
-    for idx, (lora_name, strength) in enumerate(loras):
-        nid = f&quot;lora_{idx}&quot;
-        g[nid] = {&quot;class_type&quot;: &quot;LoraLoaderModelOnly&quot;, &quot;inputs&quot;: {
-            &quot;model&quot;: model_ref, &quot;lora_name&quot;: lora_name, &quot;strength_model&quot;: float(strength)}}
-        model_ref = [nid, 0]
-    g[&quot;3&quot;] = {&quot;class_type&quot;: &quot;ModelSamplingAuraFlow&quot;, &quot;inputs&quot;: {&quot;shift&quot;: 5.0, &quot;sampling&quot;: &quot;flow&quot;, &quot;model&quot;: model_ref}}
-    g[&quot;11&quot;] = {&quot;class_type&quot;: &quot;CFGGuider&quot;, &quot;inputs&quot;: {&quot;cfg&quot;: 1.0, &quot;model&quot;: [&quot;3&quot;, 0], &quot;positive&quot;: [&quot;7&quot;, 0], &quot;negative&quot;: [&quot;8&quot;, 0]}}
-    g[&quot;13&quot;] = {&quot;class_type&quot;: &quot;BasicScheduler&quot;, &quot;inputs&quot;: {&quot;model&quot;: [&quot;3&quot;, 0], &quot;scheduler&quot;: &quot;simple&quot;, &quot;steps&quot;: int(steps), &quot;denoise&quot;: 1.0}}
-    g[&quot;14&quot;] = {&quot;class_type&quot;: &quot;KSamplerSelect&quot;, &quot;inputs&quot;: {&quot;sampler_name&quot;: &quot;euler&quot;}}
-    g[&quot;15&quot;] = {&quot;class_type&quot;: &quot;SamplerCustomAdvanced&quot;, &quot;inputs&quot;: {
-        &quot;noise&quot;: [&quot;12&quot;, 0], &quot;guider&quot;: [&quot;11&quot;, 0], &quot;sampler&quot;: [&quot;14&quot;, 0], &quot;sigmas&quot;: [&quot;13&quot;, 0], &quot;latent_image&quot;: [&quot;9&quot;, 0]}}
-    g[&quot;16&quot;] = {&quot;class_type&quot;: &quot;VAEDecode&quot;, &quot;inputs&quot;: {&quot;samples&quot;: [&quot;15&quot;, 0], &quot;vae&quot;: [&quot;6&quot;, 0]}}
-    g[&quot;17&quot;] = {&quot;class_type&quot;: &quot;SaveImage&quot;, &quot;inputs&quot;: {&quot;images&quot;: [&quot;16&quot;, 0], &quot;filename_prefix&quot;: &quot;moss_turbo&quot;}}
+SIGMAS = {
+    10: &quot;1.0, 0.969227, 0.931772, 0.885356, 0.827131, 0.75318, 0.657021, 0.531609, 0.369718, 0.172414, 0.0&quot;,
+    8: &quot;1.0, 0.96038, 0.909586, 0.843099, 0.75318, 0.628728, 0.456853, 0.222039, 0.0&quot;,
+    6: &quot;1.0, 0.945122, 0.867503, 0.75318, 0.577957, 0.305891, 0.0&quot;,
+}
 
+def build_graph(prompt, *, width=1024, height=1024, steps=10, seed=42, loras=()):
+    if steps == 10:
+        unet = &quot;moss_base_turbo_v1.1_int8_convrot.safetensors&quot;
+    else:
+        unet = &quot;moss_image_base_int8_convrot.safetensors&quot;
+        loras = [(&quot;moss_base_turbo_v1.1_fast_comfy_fused_qkv.safetensors&quot;, 1.0), *loras]
+    g = {
+        &quot;1&quot;: {&quot;class_type&quot;: &quot;UNETLoader&quot;, &quot;inputs&quot;: {&quot;unet_name&quot;: unet, &quot;weight_dtype&quot;: &quot;default&quot;}},
+        &quot;2&quot;: {&quot;class_type&quot;: &quot;CLIPLoader&quot;, &quot;inputs&quot;: {
+            &quot;clip_name&quot;: &quot;qwen3.5_9b_bf16.safetensors&quot;, &quot;type&quot;: &quot;moss_image&quot;, &quot;device&quot;: &quot;default&quot;}},
+        &quot;3&quot;: {&quot;class_type&quot;: &quot;VAELoader&quot;, &quot;inputs&quot;: {&quot;vae_name&quot;: &quot;flux2-vae_small.safetensors&quot;}},
+        &quot;5&quot;: {&quot;class_type&quot;: &quot;CLIPTextEncode&quot;, &quot;inputs&quot;: {&quot;text&quot;: prompt, &quot;clip&quot;: [&quot;2&quot;, 0]}},
+        &quot;7&quot;: {&quot;class_type&quot;: &quot;EmptyFlux2LatentImage&quot;, &quot;inputs&quot;: {&quot;width&quot;: width, &quot;height&quot;: height, &quot;batch_size&quot;: 1}},
+        &quot;8&quot;: {&quot;class_type&quot;: &quot;RandomNoise&quot;, &quot;inputs&quot;: {&quot;noise_seed&quot;: int(seed)}},
+        &quot;10&quot;: {&quot;class_type&quot;: &quot;ManualSigmas&quot;, &quot;inputs&quot;: {&quot;sigmas&quot;: SIGMAS[steps]}},
+        &quot;11&quot;: {&quot;class_type&quot;: &quot;KSamplerSelect&quot;, &quot;inputs&quot;: {&quot;sampler_name&quot;: &quot;euler&quot;}},
+    }
+    model = [&quot;1&quot;, 0]
+    for i, (name, strength) in enumerate(loras):
+        g[f&quot;lora_{i}&quot;] = {&quot;class_type&quot;: &quot;LoraLoaderModelOnly&quot;, &quot;inputs&quot;: {
+            &quot;model&quot;: model, &quot;lora_name&quot;: name, &quot;strength_model&quot;: float(strength)}}
+        model = [f&quot;lora_{i}&quot;, 0]
+    g[&quot;4&quot;] = {&quot;class_type&quot;: &quot;ModelSamplingAuraFlow&quot;, &quot;inputs&quot;: {&quot;shift&quot;: 5.0, &quot;sampling&quot;: &quot;flow&quot;, &quot;model&quot;: model}}
+    g[&quot;9&quot;] = {&quot;class_type&quot;: &quot;BasicGuider&quot;, &quot;inputs&quot;: {&quot;model&quot;: [&quot;4&quot;, 0], &quot;conditioning&quot;: [&quot;5&quot;, 0]}}
+    g[&quot;12&quot;] = {&quot;class_type&quot;: &quot;SamplerCustomAdvanced&quot;, &quot;inputs&quot;: {
+        &quot;noise&quot;: [&quot;8&quot;, 0], &quot;guider&quot;: [&quot;9&quot;, 0], &quot;sampler&quot;: [&quot;11&quot;, 0], &quot;sigmas&quot;: [&quot;10&quot;, 0], &quot;latent_image&quot;: [&quot;7&quot;, 0]}}
+    g[&quot;13&quot;] = {&quot;class_type&quot;: &quot;VAEDecode&quot;, &quot;inputs&quot;: {&quot;samples&quot;: [&quot;12&quot;, 0], &quot;vae&quot;: [&quot;3&quot;, 0]}}
+    g[&quot;14&quot;] = {&quot;class_type&quot;: &quot;SaveImage&quot;, &quot;inputs&quot;: {&quot;images&quot;: [&quot;13&quot;, 0], &quot;filename_prefix&quot;: &quot;moss_turbo&quot;}}
+    return g
+
+def generate_moss_turbo(prompt, *, comfy_url=&quot;http://127.0.0.1:8188&quot;, out_path=&quot;out.png&quot;, **settings):
     t0 = time.monotonic()
-    req = urllib.request.Request(f&quot;{comfy_url}/prompt&quot;, data=json.dumps({&quot;prompt&quot;: g}).encode(),
-                                 headers={&quot;Content-Type&quot;: &quot;application/json&quot;})
+    body = json.dumps({&quot;prompt&quot;: build_graph(prompt, **settings)}).encode()
+    req = urllib.request.Request(f&quot;{comfy_url}/prompt&quot;, data=body, headers={&quot;Content-Type&quot;: &quot;application/json&quot;})
     pid = json.loads(urllib.request.urlopen(req, timeout=30).read())[&quot;prompt_id&quot;]
     while True:
         hist = json.loads(urllib.request.urlopen(f&quot;{comfy_url}/history/{pid}&quot;, timeout=30).read())
-        if pid in hist and hist[pid].get(&quot;status&quot;, {}).get(&quot;completed&quot;):
-            im = hist[pid][&quot;outputs&quot;][&quot;17&quot;][&quot;images&quot;][0]
-            qs = urllib.parse.urlencode({&quot;filename&quot;: im[&quot;filename&quot;], &quot;subfolder&quot;: im.get(&quot;subfolder&quot;, &quot;&quot;), &quot;type&quot;: im.get(&quot;type&quot;, &quot;output&quot;)})
+        status = hist.get(pid, {}).get(&quot;status&quot;, {})
+        if status.get(&quot;status_str&quot;) == &quot;error&quot;:
+            raise RuntimeError(json.dumps(status))
+        if status.get(&quot;completed&quot;):
+            im = hist[pid][&quot;outputs&quot;][&quot;14&quot;][&quot;images&quot;][0]
+            qs = urllib.parse.urlencode({k: im[k] for k in (&quot;filename&quot;, &quot;subfolder&quot;, &quot;type&quot;)})
             Path(out_path).write_bytes(urllib.request.urlopen(f&quot;{comfy_url}/view?{qs}&quot;, timeout=60).read())
             return time.monotonic() - t0
-        time.sleep(0.25)</code></pre><button type="button" class="copy" data-copy="code">Copy</button></div><p>Prompts work best as 75–105 words of English prose in three parts: subject and action with each visible hand anchored to an object, then camera angle and light source, then medium and palette. Avoid finger-count phrases.</p></div></li>
+        time.sleep(0.25)</code></pre><button type="button" class="copy" data-copy="code">Copy</button></div></div></li>
+<li><div><h4>Write the prompt</h4><p>75 to 105 words of English prose in three parts: subject, action and what the hands touch; camera angle and light; medium and colours. Do not count fingers.</p></div></li>
 </ol></div>
 </section>
 
@@ -198,7 +178,7 @@ def generate_moss_turbo(
 
 <section id="tables" class="wrap">
 <h2>Full benchmark tables</h2>
-<p class="sub">RTX 5080 16GB with ComfyUI 0.46.0 and PyTorch 2.10.0+cu130 unless a table says otherwise. Median of 3 runs after 1 warm-up at 1024×1024. A new prompt runs the text encoder; a cached prompt reuses its encoding. Peak VRAM polled at 5 Hz.</p>
+<p class="sub">RTX 5080 16GB with ComfyUI 0.46.0 and PyTorch 2.10.0+cu130 unless a table says otherwise. Median of 3 runs after 1 warm-up at 1024×1024. A new prompt runs the text encoder; a cached prompt reuses its encoding. Peak VRAM polled at 5 Hz. In the RTX 5080 tables, one of the three new-prompt runs reused a cached prompt. For the INT8 base and Turbo v1, the headline times and the waterfall, similarity and stage charts use a second run with a new prompt every time, so they differ from the tables by up to 0.1 s.</p>
 <div class="tables">
 <details><summary><span class="st">Latency on RTX 5080 16GB</span><span class="cnt">13 configurations</span></summary><div class="tbl"><table><thead><tr><th scope="col">Configuration</th><th scope="col" class="n">NFE</th><th scope="col" class="n">New prompt (s)</th><th scope="col" class="n">IQR (s)</th><th scope="col" class="n">Prompt cached (s)</th><th scope="col" class="n">IQR (s)</th><th scope="col" class="n">Text encoder (s)</th><th scope="col" class="n">Diffusion (s)</th><th scope="col" class="n">Decode (s)</th><th scope="col" class="n">Peak VRAM (GiB)</th><th scope="col" class="n">Speedup vs Base 50-step INT8, new / cached</th></tr></thead><tbody><tr><th scope="row">Base 50-step BF16</th><td class="n">100</td><td class="n">49.28</td><td class="n">1.22</td><td class="n">47.59</td><td class="n">0.12</td><td class="n">1.12</td><td class="n">47.52</td><td class="n">0.11</td><td class="n">15.16</td><td class="n">0.37× / 0.36×</td></tr><tr><th scope="row">Base 50-step INT8</th><td class="n">100</td><td class="n">18.22</td><td class="n">0.53</td><td class="n">17.28</td><td class="n">0.04</td><td class="n">0.61</td><td class="n">16.98</td><td class="n">0.10</td><td class="n">15.07</td><td class="n">1.00× / 1.00×</td></tr><tr><th scope="row">fast_50 · one pass</th><td class="n">48</td><td class="n">9.34</td><td class="n">0.59</td><td class="n">8.39</td><td class="n">0.23</td><td class="n">0.61</td><td class="n">8.44</td><td class="n">0.12</td><td class="n">15.20</td><td class="n">1.95× / 2.06×</td></tr><tr><th scope="row">fast_50 · two-pass (2 MP)</th><td class="n">59</td><td class="n">14.51</td><td class="n">0.55</td><td class="n">13.91</td><td class="n">0.04</td><td class="n">0.67</td><td class="n">13.06</td><td class="n">0.51</td><td class="n">15.14</td><td class="n">1.26× / 1.24×</td></tr><tr><th scope="row">tcfg_20</th><td class="n">33</td><td class="n">6.77</td><td class="n">0.70</td><td class="n">5.78</td><td class="n">0.02</td><td class="n">0.60</td><td class="n">5.90</td><td class="n">0.12</td><td class="n">15.09</td><td class="n">2.69× / 2.99×</td></tr><tr><th scope="row">tcfg_15 + AB2</th><td class="n">24</td><td class="n">5.29</td><td class="n">0.26</td><td class="n">4.40</td><td class="n">0.02</td><td class="n">0.61</td><td class="n">4.41</td><td class="n">0.12</td><td class="n">15.09</td><td class="n">3.44× / 3.93×</td></tr><tr><th scope="row">tcfg_15_reuse20</th><td class="n">20</td><td class="n">4.66</td><td class="n">0.67</td><td class="n">3.64</td><td class="n">0.01</td><td class="n">0.61</td><td class="n">3.76</td><td class="n">0.12</td><td class="n">15.08</td><td class="n">3.91× / 4.75×</td></tr><tr><th scope="row">tcfg_15_reuse19</th><td class="n">19</td><td class="n">4.49</td><td class="n">0.68</td><td class="n">3.51</td><td class="n">0.04</td><td class="n">0.61</td><td class="n">3.59</td><td class="n">0.12</td><td class="n">15.09</td><td class="n">4.06× / 4.92×</td></tr><tr><th scope="row">Turbo v1 · Split-QKV LoRA</th><td class="n">10</td><td class="n">3.15</td><td class="n">0.77</td><td class="n">1.99</td><td class="n">0.03</td><td class="n">0.61</td><td class="n">2.27</td><td class="n">0.12</td><td class="n">15.07</td><td class="n">5.78× / 8.70×</td></tr><tr><th scope="row">Turbo v1 · Fused-QKV LoRA</th><td class="n">10</td><td class="n">3.24</td><td class="n">0.76</td><td class="n">1.97</td><td class="n">0.04</td><td class="n">0.61</td><td class="n">2.31</td><td class="n">0.12</td><td class="n">15.06</td><td class="n">5.62× / 8.77×</td></tr><tr><th scope="row">Turbo v1 · INT8</th><td class="n">10</td><td class="n">2.97</td><td class="n">0.64</td><td class="n">1.99</td><td class="n">0.03</td><td class="n">0.60</td><td class="n">2.09</td><td class="n">0.12</td><td class="n">15.06</td><td class="n">6.13× / 8.70×</td></tr><tr><th scope="row">Turbo v1 · INT8 · 8 steps</th><td class="n">8</td><td class="n">2.59</td><td class="n">0.67</td><td class="n">1.68</td><td class="n">0.04</td><td class="n">0.60</td><td class="n">1.77</td><td class="n">0.06</td><td class="n">15.07</td><td class="n">7.03× / 10.26×</td></tr><tr><th scope="row">Turbo v1 · INT8 + W4A8 text encoder</th><td class="n">10</td><td class="n">2.44</td><td class="n">0.46</td><td class="n">2.05</td><td class="n">0.02</td><td class="n">0.48</td><td class="n">1.73</td><td class="n">0.10</td><td class="n">12.09</td><td class="n">7.47× / 8.44×</td></tr></tbody></table></div></details>
 <details><summary><span class="st">Latency on RTX 4060 Ti 16GB</span><span class="cnt">8 configurations · ComfyUI 0.42.1, no custom nodes</span></summary><div class="tbl"><table><thead><tr><th scope="col">Configuration</th><th scope="col" class="n">NFE</th><th scope="col" class="n">New prompt (s)</th><th scope="col" class="n">IQR (s)</th><th scope="col" class="n">Prompt cached (s)</th><th scope="col" class="n">IQR (s)</th><th scope="col" class="n">Text encoder (s)</th><th scope="col" class="n">Diffusion (s)</th><th scope="col" class="n">Decode (s)</th><th scope="col" class="n">Peak VRAM (GiB)</th><th scope="col" class="n">Speedup vs Base 50-step INT8, new / cached</th></tr></thead><tbody><tr><th scope="row">Base 50-step BF16</th><td class="n">100</td><td class="n">130.57</td><td class="n">5.29</td><td class="n">121.62</td><td class="n">0.03</td><td class="n">5.18</td><td class="n">124.60</td><td class="n">0.41</td><td class="n">15.06</td><td class="n">0.37× / 0.38×</td></tr><tr><th scope="row">Base 50-step INT8</th><td class="n">100</td><td class="n">48.13</td><td class="n">0.06</td><td class="n">46.00</td><td class="n">0.06</td><td class="n">1.63</td><td class="n">45.73</td><td class="n">0.42</td><td class="n">14.98</td><td class="n">1.00× / 1.00×</td></tr><tr><th scope="row">Turbo v1 · BF16</th><td class="n">10</td><td class="n">16.65</td><td class="n">0.13</td><td class="n">13.07</td><td class="n">0.09</td><td class="n">2.44</td><td class="n">13.49</td><td class="n">0.41</td><td class="n">15.06</td><td class="n">2.89× / 3.52×</td></tr><tr><th scope="row">Turbo v1 · BF16 + 1 style LoRA</th><td class="n">10</td><td class="n">17.00</td><td class="n">0.04</td><td class="n">13.10</td><td class="n">0.09</td><td class="n">2.45</td><td class="n">13.76</td><td class="n">0.42</td><td class="n">15.06</td><td class="n">2.83× / 3.51×</td></tr><tr><th scope="row">Turbo v1 · BF16 + 2 LoRAs</th><td class="n">10</td><td class="n">17.23</td><td class="n">0.48</td><td class="n">13.11</td><td class="n">0.01</td><td class="n">2.42</td><td class="n">14.03</td><td class="n">0.42</td><td class="n">15.06</td><td class="n">2.79× / 3.51×</td></tr><tr><th scope="row">Turbo v1 · BF16 · 8 steps</th><td class="n">8</td><td class="n">14.24</td><td class="n">0.08</td><td class="n">10.63</td><td class="n">0.00</td><td class="n">2.47</td><td class="n">11.01</td><td class="n">0.42</td><td class="n">15.04</td><td class="n">3.38× / 4.33×</td></tr><tr><th scope="row">Turbo v1 · INT8</th><td class="n">10</td><td class="n">7.54</td><td class="n">0.16</td><td class="n">5.47</td><td class="n">0.12</td><td class="n">1.64</td><td class="n">5.32</td><td class="n">0.43</td><td class="n">15.04</td><td class="n">6.38× / 8.41×</td></tr><tr><th scope="row">Turbo v1 · INT8 · 8 steps</th><td class="n">8</td><td class="n">6.58</td><td class="n">0.14</td><td class="n">4.32</td><td class="n">0.12</td><td class="n">1.65</td><td class="n">4.42</td><td class="n">0.43</td><td class="n">15.04</td><td class="n">7.31× / 10.65×</td></tr></tbody></table></div></details>
@@ -211,7 +191,7 @@ def generate_moss_turbo(
 <details><summary><span class="st">Sampler and step count for Turbo v1</span><span class="cnt">8 settings · scored against euler at 10 steps</span></summary><div class="tbl"><table><thead><tr><th scope="col">Sampler</th><th scope="col" class="n">Steps</th><th scope="col" class="n">Prompt cached (s)</th><th scope="col" class="n">DINOv2</th><th scope="col" class="n">SigLIP2</th><th scope="col" class="n">SSIM</th><th scope="col" class="n">Lightness shift</th><th scope="col" class="n">Sharpness ratio</th></tr></thead><tbody><tr><th scope="row">euler</th><td class="n">10</td><td class="n">1.97</td><td class="n">1.0000</td><td class="n">1.0000</td><td class="n">1.0000</td><td class="n">0.00</td><td class="n">1.000</td></tr><tr><th scope="row">euler</th><td class="n">8</td><td class="n">1.68</td><td class="n">0.9229</td><td class="n">0.9841</td><td class="n">0.5740</td><td class="n">−0.90</td><td class="n">1.000</td></tr><tr><th scope="row">euler</th><td class="n">7</td><td class="n">1.46</td><td class="n">0.9062</td><td class="n">0.9767</td><td class="n">0.5385</td><td class="n">−1.55</td><td class="n">0.880</td></tr><tr><th scope="row">euler</th><td class="n">6</td><td class="n">2.27</td><td class="n">0.8813</td><td class="n">0.9737</td><td class="n">0.5056</td><td class="n">−2.26</td><td class="n">0.922</td></tr><tr><th scope="row">ab2</th><td class="n">10</td><td class="n">1.99</td><td class="n">0.9520</td><td class="n">0.9883</td><td class="n">0.6569</td><td class="n">+3.13</td><td class="n">1.275</td></tr><tr><th scope="row">ab2</th><td class="n">8</td><td class="n">1.66</td><td class="n">0.9288</td><td class="n">0.9844</td><td class="n">0.5492</td><td class="n">+3.42</td><td class="n">1.168</td></tr><tr><th scope="row">ab2</th><td class="n">7</td><td class="n">1.47</td><td class="n">0.9109</td><td class="n">0.9765</td><td class="n">0.5114</td><td class="n">+3.50</td><td class="n">1.079</td></tr><tr><th scope="row">ab2</th><td class="n">6</td><td class="n">1.34</td><td class="n">0.8717</td><td class="n">0.9737</td><td class="n">0.4762</td><td class="n">+3.91</td><td class="n">1.084</td></tr></tbody></table></div></details>
 <details><summary><span class="st">INT8 weight error by projection</span><span class="cnt">4 projection types · 168 layers</span></summary><div class="tbl"><table><thead><tr><th scope="col">Projection</th><th scope="col" class="n">Rotated INT8 mean (%)</th><th scope="col" class="n">Rotated INT8 max (%)</th><th scope="col" class="n">Naive INT8 mean (%)</th><th scope="col" class="n">Naive INT8 max (%)</th><th scope="col" class="n">Kurtosis before / after rotation</th></tr></thead><tbody><tr><th scope="row">Attention QKV</th><td class="n">0.852</td><td class="n">0.856</td><td class="n">0.952</td><td class="n">1.401</td><td class="n">3.90 / 3.43</td></tr><tr><th scope="row">Attention out</th><td class="n">0.897</td><td class="n">0.981</td><td class="n">0.941</td><td class="n">1.077</td><td class="n">3.51 / 3.34</td></tr><tr><th scope="row">FFN up/gate</th><td class="n">0.853</td><td class="n">0.856</td><td class="n">0.968</td><td class="n">1.440</td><td class="n">4.60 / 3.51</td></tr><tr><th scope="row">FFN down</th><td class="n">0.907</td><td class="n">0.908</td><td class="n">1.165</td><td class="n">1.482</td><td class="n">4.34 / 3.14</td></tr></tbody></table></div></details>
 <details><summary><span class="st">Training checkpoints</span><span class="cnt">7 validation prompts · medians at 10 steps</span></summary><div class="tbl"><table><thead><tr><th scope="col">Checkpoint</th><th scope="col" class="n">Seed diversity (pixel RMSE)</th><th scope="col" class="n">Sharpness ratio, all / unseen LoRAs</th><th scope="col" class="n">Chroma ratio, all / unseen LoRAs</th><th scope="col" class="n">Lightness shift, all / unseen LoRAs</th><th scope="col" class="n">Mean RMSE vs 50-step</th></tr></thead><tbody><tr><th scope="row">Step 450</th><td class="n">0.737 (64.62)</td><td class="n">1.328 / 1.436</td><td class="n">1.021 / 1.059</td><td class="n">+4.35 / +6.68</td><td class="n">60.05</td></tr><tr><th scope="row">Step 650</th><td class="n">0.715 (62.72)</td><td class="n">1.239 / 1.372</td><td class="n">0.882 / 0.926</td><td class="n">+6.93 / +9.96</td><td class="n">68.97</td></tr><tr><th scope="row">Step 950 (v1)</th><td class="n">0.871 (76.38)</td><td class="n">1.069 / 0.989</td><td class="n">0.960 / 1.013</td><td class="n">+1.06 / +4.96</td><td class="n">61.26</td></tr><tr><th scope="row">tcfg_15 + AB2 · 24 NFE reference</th><td class="n">1.000 (87.71)</td><td class="n">1.016 / 1.039</td><td class="n">0.981 / 0.956</td><td class="n">−0.71 / +0.13</td><td class="n">35.09</td></tr></tbody></table></div></details>
-<details><summary><span class="st">Weight files</span><span class="cnt">4 files from one adapter</span></summary><div class="tbl"><table><thead><tr><th scope="col">File</th><th scope="col" class="n">Type</th><th scope="col" class="n">Size (GiB)</th><th scope="col" class="n">Bytes</th><th scope="col" class="n">Folder</th><th scope="col" class="n">SHA-256</th></tr></thead><tbody><tr><th scope="row"><span class="mono">moss_base_turbo_v1_int8_convrot.safetensors</span></th><td class="n">Standalone INT8 (Hadamard-rotated)</td><td class="n">5.04</td><td class="n">5,413,698,934</td><td class="n"><span class="mono">ComfyUI/models/diffusion_models/</span></td><td class="n"><span class="mono">534dd15d2cc356c331c56116dea389ab4951be55f0fc30e67267de2e39b0c975</span></td></tr><tr><th scope="row"><span class="mono">moss_base_turbo_v1_bf16_stochastic.safetensors</span></th><td class="n">Standalone BF16</td><td class="n">9.47</td><td class="n">10,164,664,256</td><td class="n"><span class="mono">ComfyUI/models/diffusion_models/</span></td><td class="n"><span class="mono">33906836efbcd0cf7b5e98eb1ccb5ea9f4e18bd48778154721e499f4f16da48c</span></td></tr><tr><th scope="row"><span class="mono">moss_base_turbo_v1_comfy_fused_qkv.safetensors</span></th><td class="n">LoRA · Fused-QKV</td><td class="n">1.48</td><td class="n">1,590,653,336</td><td class="n"><span class="mono">ComfyUI/models/loras/</span></td><td class="n"><span class="mono">93a615afb1b51d93733a2d5f74ca6a93c40f0dc7792579e8ef4d77d4f2734ca9</span></td></tr><tr><th scope="row"><span class="mono">moss_base_turbo_v1_split_qkv.safetensors</span></th><td class="n">LoRA · Split-QKV</td><td class="n">1.11</td><td class="n">1,194,320,168</td><td class="n"><span class="mono">ComfyUI/models/loras/</span></td><td class="n"><span class="mono">8a5341a47d83045fed6eb341e638dfa2690905ee6b8cac8a8905e04dae75743f</span></td></tr></tbody></table></div></details>
+<details><summary><span class="st">v1 weight files</span><span class="cnt">4 files from one adapter</span></summary><div class="tbl"><table><thead><tr><th scope="col">File</th><th scope="col" class="n">Type</th><th scope="col" class="n">Size (GiB)</th><th scope="col" class="n">Bytes</th><th scope="col" class="n">Folder</th><th scope="col" class="n">SHA-256</th></tr></thead><tbody><tr><th scope="row"><span class="mono">moss_base_turbo_v1_int8_convrot.safetensors</span></th><td class="n">Standalone INT8 (Hadamard-rotated)</td><td class="n">5.04</td><td class="n">5,413,698,934</td><td class="n"><span class="mono">ComfyUI/models/diffusion_models/</span></td><td class="n"><span class="mono">534dd15d2cc356c331c56116dea389ab4951be55f0fc30e67267de2e39b0c975</span></td></tr><tr><th scope="row"><span class="mono">moss_base_turbo_v1_bf16_stochastic.safetensors</span></th><td class="n">Standalone BF16</td><td class="n">9.47</td><td class="n">10,164,664,256</td><td class="n"><span class="mono">ComfyUI/models/diffusion_models/</span></td><td class="n"><span class="mono">33906836efbcd0cf7b5e98eb1ccb5ea9f4e18bd48778154721e499f4f16da48c</span></td></tr><tr><th scope="row"><span class="mono">moss_base_turbo_v1_comfy_fused_qkv.safetensors</span></th><td class="n">LoRA · Fused-QKV</td><td class="n">1.48</td><td class="n">1,590,653,336</td><td class="n"><span class="mono">ComfyUI/models/loras/</span></td><td class="n"><span class="mono">93a615afb1b51d93733a2d5f74ca6a93c40f0dc7792579e8ef4d77d4f2734ca9</span></td></tr><tr><th scope="row"><span class="mono">moss_base_turbo_v1_split_qkv.safetensors</span></th><td class="n">LoRA · Split-QKV</td><td class="n">1.11</td><td class="n">1,194,320,168</td><td class="n"><span class="mono">ComfyUI/models/loras/</span></td><td class="n"><span class="mono">8a5341a47d83045fed6eb341e638dfa2690905ee6b8cac8a8905e04dae75743f</span></td></tr></tbody></table></div></details>
 </div>
 </section>
 
@@ -222,7 +202,7 @@ def generate_moss_turbo(
 </main>
 
 <footer><div class="wrap">
-<div><p><strong>MOSS-Image-Base Turbo v1</strong></p><p>Apache-2.0. Derived from <a href="https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base">OpenMOSS-Team/MOSS-Image-Base</a>.</p><p><a href="https://github.com/lepetitprince716-prog/moss-turbo-z3">GitHub</a> · <a href="https://huggingface.co/kefallrain/moss-turbo-z3">HuggingFace</a> · <a href="https://civitai.com/models/3079834">Civitai</a> · <a href="https://doi.org/10.5281/zenodo.25059596">DOI 10.5281/zenodo.25059596</a></p></div>
+<div><p><strong>MOSS-Image-Base Turbo</strong></p><p>Apache-2.0. Derived from <a href="https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base">OpenMOSS-Team/MOSS-Image-Base</a>.</p><p><a href="https://github.com/lepetitprince716-prog/moss-turbo-z3">GitHub</a> · <a href="https://huggingface.co/kefallrain/moss-turbo-z3">HuggingFace</a> · <a href="https://civitai.com/models/3079834">Civitai</a> · <a href="https://doi.org/10.5281/zenodo.25059596">DOI 10.5281/zenodo.25059596</a></p></div>
 <div><p><strong>Methods</strong></p><p>eDMD, <a href="https://arxiv.org/abs/2611.17194">arXiv:2611.17194</a></p><p>PDMD, <a href="https://arxiv.org/abs/2609.35768">arXiv:2609.35768</a></p><p>SAP-DMD, <a href="https://arxiv.org/abs/2609.29116">arXiv:2609.29116</a></p></div>
 <div><p><strong>Benchmarks</strong></p><p>RTX 5080 16GB: ComfyUI 0.46.0, PyTorch 2.10.0+cu130.</p><p>RTX 4060 Ti 16GB: ComfyUI 0.42.1, no custom nodes.</p><p>Set in Inter, Source Serif 4 and Geist Mono.</p></div>
 </div></footer>

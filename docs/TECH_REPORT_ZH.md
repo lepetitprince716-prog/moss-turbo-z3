@@ -1,6 +1,6 @@
 # MOSS-Image-Base Turbo v1：10 步少步蒸馏、Regular-Hadamard INT8 预融合与系统级叠加
 
-实测硬件为 RTX 5080 16 GB（ComfyUI 0.46.0）与 RTX 4060 Ti 16 GB（原版 ComfyUI 0.42.1，零自定义节点）。在 RTX 5080 上，独立预融合 INT8 ConvRot 版 Turbo v1 把 1024×1024 出图从 50 步基线的冷启 18.22 秒 / 热启 17.28 秒（BF16 为 49.28 秒）压到 10 步冷启 2.97 秒 / 热启 1.99 秒（8 步 2.59 秒 / 1.68 秒）；叠加 `w4a8_slim` 文本编码器后，冷启进一步降到 2.44 秒，峰值显存 12.09 GiB。在纯原版 ComfyUI 的 RTX 4060 Ti 上，1024×1024 冷启耗时从 48.13 秒 INT8（BF16 为 130.57 秒）降到 10 步 7.54 秒、8 步 6.58 秒。
+实测硬件为 RTX 5080 16 GB（ComfyUI 0.46.0）与 RTX 4060 Ti 16 GB（原版 ComfyUI 0.42.1，零自定义节点）。在 RTX 5080 上，独立预融合 INT8 ConvRot 版 Turbo v1 把 1024×1024 出图从 50 步基线的冷启 18.15 秒 / 热启 17.28 秒（BF16 为 49.28 秒）压到 10 步冷启 2.89 秒 / 热启 1.99 秒（8 步 2.55 秒 / 1.68 秒）；叠加 `w4a8_slim` 文本编码器后，冷启进一步降到 2.35 秒，比 BF16 基线快 21.0×，峰值显存 12.09 GiB。在纯原版 ComfyUI 的 RTX 4060 Ti 上，1024×1024 冷启耗时从 48.13 秒 INT8（BF16 为 130.57 秒）降到 10 步 7.54 秒、8 步 6.58 秒。
 
 跑 `OpenMOSS-Team/MOSS-Image-Base` 默认的 50 步流程（CFG 3.0，block 22 开 Skip-Layer Guidance），每张图要跑 100 次 DiT 前向。在 `comfyui-moss-accel` 里，我先把零训练推理压到了 48 NFE（`fast_50`）、33 NFE（`tcfg_20`）、24 NFE（`tcfg_15` 配重启 AB2）和 20 NFE（`tcfg_15_reuse20`）。继续往下压到 20 NFE 以内时，单靠跳步和缓存已经兜不住构图和细节，只能把 CFG 引导和轨迹曲率直接蒸馏进权重里。
 
@@ -17,6 +17,8 @@ MOSS-Image-Base Turbo v1 把 Base 推理压到了 10 步 10 NFE（草图 8 步 8
 | Turbo v1 叠加 INT8（10 步 + `w4a8_slim`） | 10 | 2.44 秒 | 2.05 秒 | 12.09 GiB | 0.7825 | 0.9454 | 0.2008 |
 | Turbo v1 独立 INT8（8 步） | 8 | 2.59 秒 | 1.68 秒 | 15.07 GiB | 0.7838 | 0.9465 | 0.2051 |
 
+本表以及第 4 节、5.1、5.2 里 RTX 5080 的冷启时间是三次运行的中位数，其中一次用到了缓存的提示词。5.4 节用每次都不同的新提示词重测了主要配置，得到上文的 18.15 秒、2.89 秒、2.55 秒和 2.35 秒。
+
 ## 1. MOSS-Image-Base 加速的五代演进
 
 `MOSS-Image-Base` 是一个 42 层、隐藏维 3072、24 注意力头（头维 128）、SwiGLU FFN 隐藏维 8192、DiT 参数量 5.08B 的流匹配模型，潜变量为 128 通道打包 FLUX.2 空间，文本编码器用 Qwen3.5-9B。做蒸馏前，我把零训练调度和求解器优化推到了贴近物理边界的位置，五代方案各自消掉一类冗余前向。
@@ -29,11 +31,11 @@ MOSS-Image-Base Turbo v1 把 Base 推理压到了 10 步 10 NFE（草图 8 步 8
 
 ![五代加速速度与画质帕累托前沿](../figures/fig1_pareto_frontier.png)
 
-图 1 的帕累托前沿把两类加速方案切得很清楚。零训练 ODE 路线（`tcfg_20`、`ab2_cap05_24`、`tcfg_15_reuse20`）留在 50 步原轨迹附近，同种子结构贴合度很高（`SigLIP2` 图余弦 0.9725 到 0.9806，`DINOv2` 0.8837 到 0.9244），把 RTX 5080 冷启耗时从 18.22 秒压到 4.66 秒。跨入无 CFG 蒸馏区后，冷启再快 1.6× 到 1.9×（10 步 2.97 秒，8 步 2.59 秒，叠 `w4a8_slim` TE 降到 2.44 秒，跟 50 步 BF16 比快 20.2×），代价是同种子像素级一致度放宽（`DINOv2` 0.7783 到 0.7838），但语义一致度稳在 0.9414 到 0.9465，文图对齐分数（0.2008 到 0.2051）反而略高于 50 步基线（0.1958）。
+图 1 的帕累托前沿把两类加速方案切得很清楚。零训练 ODE 路线（`tcfg_20`、`ab2_cap05_24`、`tcfg_15_reuse20`）留在 50 步原轨迹附近，同种子结构贴合度很高（`SigLIP2` 图余弦 0.9725 到 0.9806，`DINOv2` 0.8837 到 0.9244），把 RTX 5080 冷启耗时从 18.22 秒压到 4.66 秒。跨入无 CFG 蒸馏区后，冷启再快 1.6× 到 2.0×（10 步 2.89 秒，8 步 2.55 秒，叠 `w4a8_slim` TE 降到 2.35 秒，跟 50 步 BF16 比快 21.0×），代价是同种子像素级一致度放宽（`DINOv2` 0.7783 到 0.7838），但语义一致度稳在 0.9414 到 0.9465，文图对齐分数（0.2008 到 0.2051）反而略高于 50 步基线（0.1958）。
 
 ## 2. 蒸馏方法设计
 
-在流匹配二次元与插画底模上直接套分布匹配蒸馏，常见三个翻车点：画面发糊像磨皮照片、不同随机种子塌成一张构图，以及推理时叠加第三方画风 LoRA 直接失真。`moss-turbo-distill` 在单卡共享骨干的框架下把这三个问题拆开处理。
+在流匹配二次元与插画底模上直接套分布匹配蒸馏，常见三个翻车点：画面发糊像磨皮照片、不同随机种子塌成一张构图，以及推理时叠加第三方画风 LoRA 直接失真。训练器在单卡共享骨干的框架下把这三个问题拆开处理。
 
 ### 2.1 共享骨干双适配器结构
 
@@ -259,17 +261,16 @@ Turbo v1 保留了 50 步基线 94.7% 的像素级种子差异和 75.5% 的 DINO
 
 通过把 10 道留出画风/角色题额外跑出“关 LoRA 裸图”，对比 $\phi(I_{\text{on}}) - \phi(I_{\text{off}})$ 与教师方向余弦，可以看到很清晰的分水岭：HaDeS v2 在裸图结构 DINOv2（`0.7953` vs `0.7838`）和 4 种子 DINOv2 多样性（`84.5%` vs `75.5%`）上略高，但 **Turbo v1 在所有蒸馏模型里拿到 SigLIP-2 语义保真第一（8 步 `0.9465`）、未见 LoRA 净语义方向对齐第一（`0.3133`）以及最接近 1.0 的色彩中性（`Chroma 0.985–1.014`）**。实拍双 LoRA（未见角色 + 未见画风）叠挂时，Turbo v1 是唯一同时保住角色双角、垂耳、脖铃与画风暖光的蒸馏方案；`lvladikov 4 步` 出现严重多样性塌缩（`46.1%`）、高频锐化过冲（`Lap 1.63–1.81`）并直接抹掉了角色特征；`data-archetype DMD2 v2` 把二次元漂向 2.5D 写实且耗时达 `4.61 s`；`HaDeS v2` 在双卡叠挂下丢失了角色弯角。
 
-此外，在严格三组全新独立提示词、确认文本编码零命中的无缓存冷启复测中（RTX 5080 16GB，`1024×1024`），**Base 50 步 INT8** `18.15 s` → **Turbo v1 INT8 10 步** `2.89 s` → **8 步** `2.55 s` → **叠加 W4A8 Slim TE 10 步** **`2.35 s`**（整机较 49.28 s BF16 Base 快 **21.0×**，较 18.15 s INT8 Base 快 **7.73×**，峰值显存直降 **2.99 GiB**；与 BF16 TE 对比 `SigLIP-2 = 0.9840 / SSIM = 0.6527`）。统计上，N=24 下 10 步 SigLIP-2 文图分（`0.2017` vs `0.1958`，成对 bootstrap `Δ = +0.0059`，95% CI `[-0.0012, +0.0140]`）属于与 50 步参考持平，不作夸大宣称。
+此外，每个配置换三条不同的新提示词重测，每次都重新跑文本编码（RTX 5080 16GB，`1024×1024`，数据见 [`clean_cold_timing.json`](../benchmarks/clean_cold_timing.json)）：**Base 50 步 INT8** `18.15 s` → **Turbo v1 INT8 10 步** `2.89 s` → **8 步** `2.55 s` → **叠加 W4A8 Slim TE 10 步** **`2.35 s`**（整机较 49.28 s BF16 Base 快 **21.0×**，较 18.15 s INT8 Base 快 **7.73×**，峰值显存直降 **2.99 GiB**；与 BF16 TE 对比 `SigLIP-2 = 0.9840 / SSIM = 0.6527`）。统计上，N=24 下 10 步 SigLIP-2 文图分（`0.2017` vs `0.1958`，成对 bootstrap `Δ = +0.0059`，95% CI `[-0.0012, +0.0140]`）属于与 50 步参考持平，不作夸大宣称。
 
 ## 6. ComfyUI 复现与上手
 
-`comfyui-moss-accel/workflows/` 里附带了两份可直接运行的工作流。
+当前版本是 v1.1，上手步骤见 [README](../README.zh-CN.md#快速上手)。要按本报告的设置跑 v1，加载 [`moss_base_turbo_10nfe_vanilla.api.json`](../workflows/moss_base_turbo_10nfe_vanilla.api.json)。它不需要自定义节点：`UNETLoader` 加载 `moss_base_turbo_v1_int8_convrot.safetensors` 或 `moss_base_turbo_v1_bf16_stochastic.safetensors`，接 `ModelSamplingAuraFlow(shift=5.0)`、`CFGGuider(cfg=1.0)`、`euler` 和 `BasicScheduler("simple")`，10 步，草图 8 步。
 
-第一份是独立预融合版本（`moss_base_turbo_10nfe.json` / `.api.json`）：用 `UNETLoader` 加载 `moss_base_turbo_v1_int8_convrot.safetensors`，后接可选的 `MOSSQuantLoRADelivery`（`packed_bf16` 模式）挂 Base 原生画风或角色 LoRA，再接 `ModelSamplingAuraFlow(shift=5.0)`、`CFGGuider(cfg=1.0)`、`KSamplerSelect("euler")`、`BasicScheduler("simple", steps=10)`（草图改 8 步）和 `SamplerCustomAdvanced`。
+[`comfyui-moss-accel`](https://github.com/lepetitprince716-prog/comfyui-moss-accel/tree/main/workflows) 里还有两份 v1 工作流，需要安装它的节点。它们用 `MOSSTailDenseScheduler(tail_power=1.4)` 采样；设成 `tail_power=1.0` 就是本报告用的 `simple` 步进表。
 
-第二份是底模加 LoRA 适配器版本（`moss_base_turbo_lora_10nfe.json` / `.api.json`）：底模继续加载常规 `moss_image_base_int8_convrot.safetensors`，把 `moss_base_turbo_v1_split_qkv.safetensors` 填入 `MOSSQuantLoRADelivery` 的 `speed` 槽位，同时在 `style` / `character` 槽位叠加其他 LoRA。
-
-如果不装自定义节点，纯原版 ComfyUI 也能直接用 `UNETLoader` 加载 `moss_base_turbo_v1_int8_convrot.safetensors` 或 `moss_base_turbo_v1_bf16_stochastic.safetensors`，接 `ModelSamplingAuraFlow(shift=5.0)` 后按 `euler / simple / 10 steps / CFG 1.0` 出图，注意不要挂 `SkipLayerGuidanceDiTSimple`。
+1. `moss_base_turbo_10nfe.json`：独立 checkpoint，可以用 `MOSSQuantLoRADelivery`（`packed_bf16`）挂画风或角色 LoRA。
+2. `moss_base_turbo_lora_10nfe.json`：底模 `moss_image_base_int8_convrot.safetensors`，`MOSSQuantLoRADelivery` 的 `speed` 槽位放 `moss_base_turbo_v1_split_qkv.safetensors`，`style` 和 `character` 槽位可选。
 
 ## 7. 已知局限
 

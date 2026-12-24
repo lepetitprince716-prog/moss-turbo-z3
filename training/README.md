@@ -1,6 +1,6 @@
-# MOSS-Image-Base Turbo v1: Training & Export Code
+# MOSS-Image-Base Turbo v1: training and export code
 
-Single-GPU distillation and pure-CPU 4-artifact export suite for `OpenMOSS-Team/MOSS-Image-Base`.
+Trains the Turbo v1 LoRA from `OpenMOSS-Team/MOSS-Image-Base` on one GPU, then exports it on the CPU.
 
 ## Modules
 - `moss_turbo/lora_adapters.py`: Shared-backbone `DualAdapterLinear` across 256 target linears (42 blocks × 6 projections + 4 timestep/modulation heads) + `StyleLoRABank` for Symmetric Style-LoRA-Dropout (`W_eff`).
@@ -12,7 +12,7 @@ Single-GPU distillation and pure-CPU 4-artifact export suite for `OpenMOSS-Team/
 
 ## Setup & CPU Unit Tests
 
-No GPU, downloaded weights, or credentials are required for the 16-test CPU suite:
+The 16 unit tests need no GPU and no weights:
 
 ```bash
 python3 -m pip install torch numpy safetensors pytest
@@ -21,18 +21,23 @@ bash check
 
 For full embedding caching and distillation runs, also install `diffusers` and `transformers`.
 
-## Usage Examples
+## Usage
+
+Run the commands from this folder.
 
 ### 1. Build Offline Qwen3.5-9B Embedding Cache
 ```bash
-python3 scripts/build_embed_cache.py \
+PYTHONPATH=. python3 scripts/build_embed_cache.py \
   --model-id OpenMOSS-Team/MOSS-Image-Base \
   --manifest ./cache/prompts.jsonl \
   --cache-dir ./cache/embeds \
   --generate-prompts 2000
 ```
 
-### 2. Run Two-Stage Single-GPU Distillation
+### 2. Train
+
+The v1 release was trained for 950 steps with two groups of settings. Steps 1 to 650:
+
 ```bash
 PYTHONPATH=. python3 -m moss_turbo.train \
   --model-id OpenMOSS-Team/MOSS-Image-Base \
@@ -43,12 +48,30 @@ PYTHONPATH=. python3 -m moss_turbo.train \
   --critic-warmup-steps 200
 ```
 
-Add `--smoke-gate` to run the numerical parity self-test before a full run.
+Then resume to step 950 with the settings that reduce brightness drift and restore variety between seeds:
 
-### 3. Export All 4 Release Artifacts on CPU
+```bash
+PYTHONPATH=. python3 -m moss_turbo.train \
+  --model-id OpenMOSS-Team/MOSS-Image-Base \
+  --cache-dir ./cache/embeds \
+  --ckpt-root ./checkpoints \
+  --resume ./checkpoints \
+  --total-steps 950 \
+  --decay-start-step 725 \
+  --decay-steps 225 \
+  --teacher-cfg-high 3.0 \
+  --teacher-cfg-low 2.75 \
+  --teacher-slg-cutoff 0.15 \
+  --low-noise-vel-lambda 0.1 \
+  --k0-anchor-lambda 0.25
+```
+
+To train with style LoRAs in the mix, as the release did, add `--style-loras name=/path/to/lora.safetensors` to both commands. It takes several files. Add `--smoke-gate` to run a short self-test and exit.
+
+### 3. Export the two LoRAs and two checkpoints on CPU
 ```bash
 PYTHONPATH=. python3 scripts/export_dual_artifacts.py \
-  --split-lora ./checkpoints/ema_split_qkv.safetensors \
+  --split-lora ./checkpoints/step_000950/moss_turbo_ema_s000950_split_qkv.safetensors \
   --base-unet /path/to/moss_image_base_bf16.safetensors \
   --out-dir ./release_artifacts \
   --stem moss_base_turbo_v1 \
