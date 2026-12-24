@@ -1,6 +1,6 @@
 # MOSS-Image-Base Turbo v1: 10-Step Few-Step Distillation, Regular-Hadamard INT8 Pre-Merge, and Systems Stacking
 
-Tested on an RTX 5080 16 GB (ComfyUI 0.46.0) and an RTX 4060 Ti 16 GB (vanilla ComfyUI 0.42.1, zero custom nodes). Standalone pre-merged INT8 ConvRot Turbo v1 drops 1024×1024 generation from 18.15 s guaranteed-uncached / 17.28 s cached (49.28 s BF16) to **2.89 s** guaranteed-uncached / **1.99 s** cached at 10 steps (**8.70×** over matched INT8 cached; 2.55 s / 1.68 s at 8 steps) on RTX 5080, or **2.35 s** uncached with `w4a8_slim` text encoding (**21.0×** whole-system over 49.28 s BF16 Base, **-2.99 GiB** peak VRAM at 12.09 GiB). On RTX 4060 Ti with vanilla ComfyUI, 1024×1024 latency drops from 48.13 s INT8 / 46.00 s cached (130.57 s BF16) to **7.54 s** fresh / **5.47 s** cached at 10 steps (**8.41×** cached) and 6.58 s / 4.32 s at 8 steps.
+Tested on an RTX 5080 16 GB (ComfyUI 0.46.0) and an RTX 4060 Ti 16 GB (vanilla ComfyUI 0.42.1, zero custom nodes). Standalone pre-merged INT8 ConvRot Turbo v1 drops 1024×1024 generation from 18.15 s with a new prompt / 17.28 s cached (49.28 s BF16) to **2.89 s** with a new prompt / **1.99 s** cached at 10 steps (**8.70×** over matched INT8 cached; 2.55 s / 1.68 s at 8 steps) on RTX 5080, or **2.35 s** with a new prompt and the `w4a8_slim` text encoder (**21.0×** whole-system over 49.28 s BF16 Base, **-2.99 GiB** peak VRAM at 12.09 GiB). On RTX 4060 Ti with vanilla ComfyUI, 1024×1024 latency drops from 48.13 s INT8 / 46.00 s cached (130.57 s BF16) to **7.54 s** fresh / **5.47 s** cached at 10 steps (**8.41×** cached) and 6.58 s / 4.32 s at 8 steps.
 
 ## Abstract
 
@@ -19,6 +19,8 @@ MOSS-Image-Base Turbo v1 brings Base generation down to 10 NFE (8 NFE for drafts
 | Turbo v1 Stacked INT8 (10st + `w4a8_slim`) | 10 | 2.44 s | 2.05 s | 12.09 GiB | 0.7825 | 0.9454 | 0.2008 |
 | Turbo v1 Standalone INT8 (8st) | 8 | 2.59 s | 1.68 s | 15.07 GiB | 0.7838 | 0.9465 | 0.2051 |
 
+Each RTX 5080 cold time in this table and in Sections 4, 5.1 and 5.2 is the median of three runs, one of which reused a cached prompt. Section 5.4 repeats the main setups with a new prompt every time, which gives the 18.15 s, 2.89 s, 2.55 s and 2.35 s quoted above.
+
 ---
 
 ## 1. Five Generations of MOSS-Image-Base Acceleration
@@ -34,13 +36,13 @@ Before training a distilled checkpoint, I pushed zero-training schedule and solv
 
 ![5-Generation Speed vs Quality Pareto Frontier](../figures/fig1_pareto_frontier.png)
 
-The Pareto curve in Figure 1 splits cleanly into two operating regimes. Zero-training ODE schedules (`tcfg_20`, `ab2_cap05_24`, `tcfg_15_reuse20`) stay close to the exact same-seed 50-step trajectory (`SigLIP2-img 0.9725–0.9806`, `DINOv2 0.8837–0.9244`) while cutting cold RTX 5080 latency from 18.22 s down to 4.66 s. Crossing into the CFG-free distilled regime cuts cold latency another 1.6× to 1.9× (2.97 s bare, 2.59 s at 8 steps, 2.44 s stacked with `w4a8_slim` TE, or 20.2× faster than 50-step BF16), trading exact same-seed pixel matching (`DINOv2 0.7783–0.7838`) for strong semantic fidelity (`SigLIP2-img 0.9414–0.9465`) and slightly higher prompt alignment (`SigLIP2-txt 0.2008–0.2051` vs 0.1958 baseline).
+The Pareto curve in Figure 1 splits cleanly into two operating regimes. Zero-training ODE schedules (`tcfg_20`, `ab2_cap05_24`, `tcfg_15_reuse20`) stay close to the exact same-seed 50-step trajectory (`SigLIP2-img 0.9725–0.9806`, `DINOv2 0.8837–0.9244`) while cutting cold RTX 5080 latency from 18.22 s down to 4.66 s. Crossing into the CFG-free distilled regime cuts cold latency another 1.6× to 2.0× (2.89 s bare, 2.55 s at 8 steps, 2.35 s stacked with `w4a8_slim` TE, or 21.0× faster than 50-step BF16), trading exact same-seed pixel matching (`DINOv2 0.7783–0.7838`) for strong semantic fidelity (`SigLIP2-img 0.9414–0.9465`) and slightly higher prompt alignment (`SigLIP2-txt 0.2008–0.2051` vs 0.1958 baseline).
 
 ---
 
 ## 2. Distillation Methodology
 
-Naive distribution matching on flow-matching anime and illustration models tends to fail in three predictable ways: soft washed-out textures ("photo-washing"), mode collapse across random seeds, and broken compatibility when users stack third-party style LoRAs at inference time. `moss-turbo-distill` targets all three explicitly inside a shared-backbone single-GPU training architecture.
+Naive distribution matching on flow-matching anime and illustration models tends to fail in three predictable ways: soft washed-out textures ("photo-washing"), mode collapse across random seeds, and broken compatibility when users stack third-party style LoRAs at inference time. The trainer targets all three inside a shared-backbone single-GPU training architecture.
 
 ### 2.1 Shared-Backbone Dual-Adapter Architecture
 
@@ -286,18 +288,18 @@ To evaluate Turbo v1 fairly against existing public MOSS-Image-Base few-step LoR
 
 The paired LoRA-shift test (`cos(phi(I_on) - phi(I_off), phi(T_on) - phi(T_off))` across the 10 unseen style and character prompts) isolates adapter transfer from generic image similarity. While HaDeS v2 posts slightly higher bare structural DINOv2 (`0.7953` vs. `0.7838`) and 4-seed DINOv2 diversity (`84.5%` vs. `75.5%`), **Turbo v1 ranks #1 in SigLIP-2 semantic fidelity (`0.9465` at 8st), #1 in unseen-LoRA semantic shift alignment (`0.3133`), and maintains near-1.0 color neutrality (`Chroma 0.985–1.014`)**. Visually under dual Character + Style LoRA stacking, Turbo v1 is the only distilled baseline that preserves both curved character horns, notched ears, and painterly style lighting simultaneously; `lvladikov 4-step` exhibits severe diversity collapse (`46.1%`), oversharpening (`Lap 1.63–1.81`), and character erasure, `data-archetype DMD2 v2` drifts anime prompts toward 2.5D realism at `4.61 s` DiT, and `HaDeS v2` loses the character's curved horns.
 
-We also verified guaranteed-uncached cold-prompt latency using three genuinely distinct fresh prompts per configuration (`all_te_nonzero = True`, `1024×1024`, RTX 5080 16GB): **Base 50-step INT8** `18.15 s` (`TE 0.57 s`, `DiT 16.61 s`) → **Turbo v1 INT8 10-step** `2.89 s` (`TE 0.59 s`, `DiT 2.03 s`) → **Turbo v1 INT8 8-step** `2.55 s` (`TE 0.56 s`, `DiT 1.71 s`) → **Turbo v1 INT8 10-step + W4A8 Slim TE** **`2.35 s`** (`TE 0.38 s`, `DiT 1.70 s`, `SSIM = 0.6527` / `SigLIP-2 = 0.9840` vs. BF16 TE, `-2.99 GiB` VRAM). Note that on N=24, 10-step SigLIP-2 text alignment (`0.2017` vs. `0.1958`, paired bootstrap `Δ = +0.0059`, 95% CI `[-0.0012, +0.0140]`) is statistically comparable to the 50-step reference rather than a claimed gain.
+We also timed three different new prompts per configuration, so the text encoder ran every time (`1024×1024`, RTX 5080 16GB, data in [`clean_cold_timing.json`](../benchmarks/clean_cold_timing.json)): **Base 50-step INT8** `18.15 s` (`TE 0.57 s`, `DiT 16.61 s`) → **Turbo v1 INT8 10-step** `2.89 s` (`TE 0.59 s`, `DiT 2.03 s`) → **Turbo v1 INT8 8-step** `2.55 s` (`TE 0.56 s`, `DiT 1.71 s`) → **Turbo v1 INT8 10-step + W4A8 Slim TE** **`2.35 s`** (`TE 0.38 s`, `DiT 1.70 s`, `SSIM = 0.6527` / `SigLIP-2 = 0.9840` vs. BF16 TE, `-2.99 GiB` VRAM). Note that on N=24, 10-step SigLIP-2 text alignment (`0.2017` vs. `0.1958`, paired bootstrap `Δ = +0.0059`, 95% CI `[-0.0012, +0.0140]`) is statistically comparable to the 50-step reference rather than a claimed gain.
 
 ---
 
 ## 6. Reproducible ComfyUI Quickstart
 
-Two ready-to-run graphs ship in `comfyui-moss-accel/workflows/`:
+The current release is v1.1; its quickstart is in the [README](../README.md#quickstart). To run v1 as measured in this report, load [`moss_base_turbo_10nfe_vanilla.api.json`](../workflows/moss_base_turbo_10nfe_vanilla.api.json). It needs no custom nodes: `UNETLoader` with `moss_base_turbo_v1_int8_convrot.safetensors` or `moss_base_turbo_v1_bf16_stochastic.safetensors`, `ModelSamplingAuraFlow(shift=5.0)`, `CFGGuider(cfg=1.0)`, `euler` and `BasicScheduler("simple")` at 10 steps, or 8 for drafts.
 
-1. **Standalone Pre-Merged INT8 / BF16 (`moss_base_turbo_10nfe.json` / `.api.json`)**: Loads `moss_base_turbo_v1_int8_convrot.safetensors`, connects an optional `MOSSQuantLoRADelivery` node (`packed_bf16` mode) for Base-native style or character LoRAs, applies `ModelSamplingAuraFlow(shift=5.0)`, and samples 10 steps (`8` for drafts) with `CFGGuider(cfg=1.0)`, `KSamplerSelect("euler")`, and `BasicScheduler("simple")`.
-2. **LoRA Adapter over Base INT8 (`moss_base_turbo_lora_10nfe.json` / `.api.json`)**: Loads standard `moss_image_base_int8_convrot.safetensors` and puts `moss_base_turbo_v1_split_qkv.safetensors` in the `speed` slot of `MOSSQuantLoRADelivery` alongside optional `style` and `character` slots.
+Two more v1 graphs are in [`comfyui-moss-accel`](https://github.com/lepetitprince716-prog/comfyui-moss-accel/tree/main/workflows) and need its nodes. They sample with `MOSSTailDenseScheduler(tail_power=1.4)`; set `tail_power=1.0` for the `simple` schedule used in this report.
 
-Users running vanilla ComfyUI without `comfyui-moss-accel` can load `moss_base_turbo_v1_int8_convrot.safetensors` or `moss_base_turbo_v1_bf16_stochastic.safetensors` directly with `UNETLoader`, attach `ModelSamplingAuraFlow(shift=5.0)`, and sample with `euler`, `simple`, 10 steps, and CFG 1.0.
+1. `moss_base_turbo_10nfe.json`: the standalone checkpoint with an optional `MOSSQuantLoRADelivery` node (`packed_bf16`) for style or character LoRAs.
+2. `moss_base_turbo_lora_10nfe.json`: `moss_image_base_int8_convrot.safetensors` with `moss_base_turbo_v1_split_qkv.safetensors` in the `speed` slot of `MOSSQuantLoRADelivery`, plus optional `style` and `character` slots.
 
 ---
 

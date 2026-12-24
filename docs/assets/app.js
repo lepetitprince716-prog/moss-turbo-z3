@@ -1,7 +1,5 @@
 (() => {
   'use strict';
-  // Hugging Face repo id ("org/name"). Download links stay hidden and code shows <HF_REPO> until it is set.
-  const HF_REPO = 'kefallrain/moss-turbo-z3';
   const D = window.TURBO, C = window.TurboCharts;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -225,68 +223,6 @@
     window.addEventListener('scroll', () => { tipEl.hidden = true; }, { passive: true });
   };
 
-  const picker = () => {
-    const out = $('#pickOut');
-    if (!out) return;
-    const F = { int8: D.files[0], bf16: D.files[1], fused: D.files[2], split: D.files[3] };
-    const NAME = { int8: 'INT8', bf16: 'BF16', fused: 'Fused-QKV LoRA', split: 'Split-QKV LoRA' };
-    const REC = { r5: 'int8', r4: 'int8', mid: 'int8', big: 'bf16' };
-    const GPU = { r5: 'RTX 5080 16GB', r4: 'RTX 4060 Ti 16GB', mid: 'other 8–16 GB GPUs', big: '24 GB+ GPUs and unified memory' };
-    const by = (L, k) => L.find(r => r.label === k);
-    const R5 = D.lat5080, R4 = D.lat4060;
-    const M = {
-      r5: {
-        int8: [['10 steps', by(R5, 'Turbo v1 · INT8')], ['8 steps', by(R5, 'Turbo v1 · INT8 · 8 steps')], ['10 steps, W4A8 text encoder', by(R5, 'Turbo v1 · INT8 + W4A8 text encoder')]],
-        fused: [['10 steps', by(R5, 'Turbo v1 · Fused-QKV LoRA')]],
-        split: [['10 steps', by(R5, 'Turbo v1 · Split-QKV LoRA')]],
-      },
-      r4: {
-        int8: [['10 steps', by(R4, 'Turbo v1 · INT8')], ['8 steps', by(R4, 'Turbo v1 · INT8 · 8 steps')]],
-        bf16: [['10 steps', by(R4, 'Turbo v1 · BF16')], ['8 steps', by(R4, 'Turbo v1 · BF16 · 8 steps')], ['10 steps, 1 style LoRA', by(R4, 'Turbo v1 · BF16 + 1 style LoRA')], ['10 steps, 2 LoRAs', by(R4, 'Turbo v1 · BF16 + 2 LoRAs')]],
-      },
-    };
-    const render = () => {
-      const g = $('input[name="gpu"]:checked').value, f = $('input[name="file"]:checked').value;
-      const file = F[f], rows = (M[g] || {})[f], rec = REC[g];
-      const main = mk('div', 'pick-main');
-      main.append(mk('p', 'pick-rec', rec === f ? 'Recommended for ' + GPU[g] + '.' : 'For ' + GPU[g] + ', the recommended file is ' + NAME[rec] + '.'));
-      if (rows && rows.every(x => x[1])) {
-        const t = mk('table', 'pick-tbl'), hd = mk('tr');
-        ['', 'New prompt', 'Prompt cached', 'Peak VRAM'].forEach(h => hd.append(mk('th', null, h)));
-        t.append(mk('thead'), mk('tbody'));
-        t.tHead.append(hd);
-        rows.forEach(([lab, r]) => {
-          const tr = mk('tr');
-          [lab, r.cold.toFixed(2) + ' s', r.warm.toFixed(2) + ' s', r.vram == null ? '—' : r.vram.toFixed(2) + ' GiB'].forEach((v, i) => tr.append(mk(i ? 'td' : 'th', null, v)));
-          t.tBodies[0].append(tr);
-        });
-        const tx = mk('div', 'tbl-x');
-        tx.append(t);
-        main.append(tx, mk('p', 'pick-note', GPU[g] + ', 1024×1024, median of 3 runs after 1 warm-up.'));
-      } else main.append(mk('p', 'pick-none', 'Not measured on this GPU.'));
-      const dl = mk('dl', 'pick-file');
-      const row = (k, v, cls) => { dl.append(mk('dt', null, k)); const dd = mk('dd', cls, v); dl.append(dd); return dd; };
-      row('File', file.name, 'mono');
-      row('Type', file.kind);
-      row('Size', file.gib.toFixed(2) + ' GiB (' + file.bytes.toLocaleString('en-US') + ' bytes)');
-      row('Folder', file.folder, 'mono');
-      const sha = row('SHA-256', null, 'sha');
-      const v = mk('span', 'mono v', file.sha), cb = mk('button', 'copy', 'Copy');
-      cb.type = 'button';
-      cb.dataset.copy = 'sha';
-      cb.setAttribute('aria-label', 'Copy SHA-256');
-      sha.append(v, cb);
-      if (HF_REPO) {
-        const a = mk('a', 'btn dl', 'Download ' + NAME[f] + ' · ' + file.gib.toFixed(2) + ' GiB');
-        a.href = 'https://huggingface.co/' + HF_REPO + '/resolve/main/' + file.name;
-        dl.append(a);
-      }
-      out.replaceChildren(main, dl);
-    };
-    $$('input[name="gpu"], input[name="file"]').forEach(i => i.addEventListener('change', render));
-    render();
-  };
-
   const tablist = list => {
     const tabs = $$('[role="tab"]', list);
     const sel = (i, focus) => {
@@ -319,7 +255,7 @@
   document.addEventListener('click', async e => {
     const b = e.target.closest && e.target.closest('[data-copy]');
     if (!b) return;
-    const text = b.dataset.copy === 'sha' ? $('.v', b.parentNode).textContent : $('code', b.closest('.code')).textContent;
+    const text = $('code', b.closest('.code')).textContent;
     const ok = await copyText(text);
     const idle = b.dataset.idle || b.textContent;
     b.dataset.idle = idle;
@@ -328,10 +264,8 @@
     b._t = setTimeout(() => { b.textContent = idle; }, 1600);
   });
 
-  if (HF_REPO) $$('pre code').forEach(c => { c.textContent = c.textContent.split('<HF_REPO>').join(HF_REPO); });
   race();
   compare();
   charts();
-  picker();
   $$('.qs-tabs').forEach(tablist);
 })();
